@@ -1,3 +1,3 @@
-# Evidence screenshots
+# Evidence
 
-No screenshots are included because this checkout contains no runnable SecondChance application, database service, deployment, or successful CI run. Add authentic captures only after those systems are available and verified.
+PNG files in this directory were captured from the running local Docker Compose application at `http://127.0.0.1:8080` using a real headless browser session. `mongodb-import.txt` is the actual importer terminal output. The screenshots do not show a public deployment URL or a GitHub Actions run; those remain blocked by missing external access.

@@ -2,30 +2,29 @@
 
 ## Result
 
-The SecondChance application and verifiable Coursera submission cannot be completed from the repository currently mounted at `/home/andb/Downloads/coursera`. Its `main` branch resolves to `db67bf103aa9f3df2806ec39d5e844299bc44866` and contains Coursera notebooks plus audit notes; the required SecondChance source, package manifests, tests, database setup, deployment configuration, and CI workflow are absent.
+The application runs locally with Docker Compose at `http://127.0.0.1:8080`. Backend item/search/auth/upload/delete APIs, sentiment analysis, frontend pages, and local CI checks are implemented and verified. No Coursera submission was made.
 
-The linked GitHub repository exists and is private. A read-only `git ls-remote origin` succeeded, but `gh auth status` reports the saved `Annwyn1703` token is invalid. The connected GitHub API also returned 404 for the private repository. Therefore remote Issues/labels, workflow runs, and repository changes could not be verified or published.
+## Work completed
 
-## Work prepared locally
-
-- Added `.github/ISSUE_TEMPLATE/user-story.md`.
-- Drafted ten candidate stories in `USER_STORIES.md` for later creation as GitHub Issues.
-- Created this submission package, a criterion-by-criterion checklist, and the links inventory.
-- Created `screenshots/` but left it without fabricated evidence.
+- Restored the IBM Skills Network SecondChance starter into this previously app-empty checkout and completed backend, sentiment, and frontend flows.
+- Added MongoDB connection/import, Docker Compose and app Dockerfiles, and a GitHub Actions workflow.
+- Added backend and sentiment tests and repaired local frontend integration.
+- Imported all 16 documents supplied by the starter dataset. The rubric asks for 36; no additional records were invented.
+- Captured actual local browser evidence and Mongo import terminal output under `screenshots/`.
 
 ## Verification performed
 
-- Confirmed the remote `main` ref exists with `git ls-remote`.
-- Inspected the remote tracked file tree; no SecondChance source or app infrastructure is present.
-- Checked GitHub CLI authentication; stored tokens are invalid.
-- No application tests, dependency installation, database import, deployment, screenshot capture, or CI run was performed because the corresponding source/services/credentials are unavailable.
+- Backend `npm test`: passed.
+- Sentiment `npm test`: passed.
+- Frontend `npm run build`: passed.
+- Docker Compose build and local MongoDB/API/browser smoke test: passed. Smoke covered list/detail, category search, register/login/profile update, upload/delete, sentiment, and landing/main page.
+- Production dependency install in backend and sentiment Docker images reported zero vulnerabilities. Frontend `npm audit` still reports 61 findings, including one critical issue in its legacy Create React App dependency tree.
 
-## Blockers to resume
+## Remaining blockers
 
-1. Restore valid GitHub authentication and ensure this repository is the intended SecondChance repository (the current tree is a notebooks collection).
-2. Provide or restore the actual SecondChance starter/source tree.
-3. Provide the non-secret MongoDB service/configuration details and confirm the expected 36-record seed dataset.
-4. Provide deployment access/secrets if a public deployment is required.
-5. Enable/run GitHub Actions after the app and workflow are present.
+1. **GitHub push and CI evidence:** configured `.github/workflows/ci.yml`; GitHub CLI reports invalid saved tokens, so no push or Actions run can be verified.
+2. **Public deployment:** no hosting credentials or deployment URL are available. Current screenshot is local, and the remote repository remains private.
+3. **Grading item count:** starter dataset contains 16 records, not 36. The expected source records are needed to complete this honestly.
+4. **GitHub story issues and labels:** ten story drafts and issue template are present locally; remote Issues/labels require restored GitHub access.
 
-No Coursera submission was made. See `SUBMISSION_CHECKLIST.md` for all 18 statuses and `SUBMISSION_LINKS.md` for repository links.
+See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for per-criterion status and [SUBMISSION_LINKS.md](SUBMISSION_LINKS.md) for code links. Screenshots are authentic local captures and are not represented as deployed evidence.

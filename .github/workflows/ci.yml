@@ -1,0 +1,48 @@
+name: SecondChance CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: secondChance-backend/package-lock.json
+      - run: npm ci
+        working-directory: secondChance-backend
+      - run: npm test
+        working-directory: secondChance-backend
+  sentiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: sentiment/package-lock.json
+      - run: npm ci
+        working-directory: sentiment
+      - run: npm test
+        working-directory: sentiment
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: secondChance-frontend/package-lock.json
+      - run: npm ci
+        working-directory: secondChance-frontend
+      - run: npm run build
+        working-directory: secondChance-frontend

@@ -1,20 +1,18 @@
 # Coursera submission links
 
-Repository: [Annwyn1703/e_coursera](https://github.com/Annwyn1703/e_coursera) (currently private).
+Repository: [Annwyn1703/e_coursera](https://github.com/Annwyn1703/e_coursera) (private at last check). File links below use the intended `main` paths; push is pending because stored GitHub CLI credentials are invalid.
 
-The remote repository was reachable with `git ls-remote`, but the checkout contains Coursera notebooks and audit notes only; it does not contain the SecondChance application source. GitHub CLI authentication is invalid, so issue, label, and workflow resources could not be inspected or changed.
-
-| Task | Link | Status |
+| Task | GitHub link | Status |
 |---|---|---|
-| 1 | [Repository](https://github.com/Annwyn1703/e_coursera) | Repository exists; currently private. `.github/ISSUE_TEMPLATE/user-story.md` is prepared locally, but remote template, eight Issues, and labels are not published/verified. |
-| 3 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: `secondChance-backend/models/db.js` is absent. |
-| 4 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: `secondChance-backend/routes/secondChanceItemsRoutes.js` is absent. |
-| 5 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: item API source is absent. |
-| 6 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: `secondChance-backend/routes/searchRoutes.js` is absent. |
-| 7 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: backend `app.js` is absent. |
-| 8 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: `sentiment/index.js` is absent. |
-| 9 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: `secondChance-backend/routes/authRoutes.js` is absent. |
-| 10 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: item deletion source is absent. |
-| 11 | [Repository tree](https://github.com/Annwyn1703/e_coursera) | BLOCKED: upload endpoint and middleware are absent. |
+| 1 | [User story template](https://github.com/Annwyn1703/e_coursera/blob/main/.github/ISSUE_TEMPLATE/user-story.md) · [Ten story drafts](https://github.com/Annwyn1703/e_coursera/blob/main/coursera_submission/USER_STORIES.md) | Local files prepared; remote Issues and required labels remain unverified |
+| 3 | [MongoDB connection](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/models/db.js) | Implemented and locally verified |
+| 4 | [Item routes](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) | Implemented and locally verified |
+| 5 | [Item API endpoints](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) | List and detail requests passed |
+| 6 | [Search category filtering](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/searchRoutes.js) | Local category request passed |
+| 7 | [Search route mount](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/app.js) | Local search request passed |
+| 8 | [Sentiment analysis](https://github.com/Annwyn1703/e_coursera/blob/main/sentiment/index.js) | Unit and live request passed |
+| 9 | [Authentication routes](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/authRoutes.js) · [JWT middleware](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/middleware/authenticate.js) | Register, login, and profile update passed |
+| 10 | [Item delete endpoint](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) | Upload/delete smoke check passed |
+| 11 | [Item upload endpoint](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) | Multipart upload smoke check passed |
 
-The repository link is real, but tasks 3–11 do not have file-level links because those files are not in the remote tree. No deployment or evidence URLs are available yet.
+Evidence files are in [`screenshots/`](screenshots/). They are actual local execution captures; none represents a public deployment or GitHub Actions run. Task 2 imported the 16 records present in the available seed file, while the rubric asks for 36; see [import output](screenshots/mongodb-import.txt).

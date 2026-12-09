@@ -1,0 +1,5 @@
+Captured from the actual `docker compose --profile tools run --rm importer` terminal run on 2026-12-09:
+
+Import complete. Inserted 16 of 16 seed documents; collection count: 16.
+
+This is terminal output evidence, not a screenshot. The supplied IBM capstone dataset contains 16 records; the requested 36-record total is not met because no additional source dataset was provided and records were not fabricated.

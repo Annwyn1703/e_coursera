@@ -1,0 +1,53 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./secondChance-backend
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: secondChance
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your environment}
+      PORT: 3060
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  sentiment:
+    build: ./sentiment
+    environment:
+      PORT: 3061
+
+  frontend:
+    build:
+      context: ./secondChance-frontend
+      args:
+        REACT_APP_BACKEND_URL: ""
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+      - sentiment
+
+  importer:
+    profiles: [tools]
+    build: ./secondChance-backend
+    command: ["node", "util/import-mongo/index.js"]
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: secondChance
+      MONGO_COLLECTION: secondChanceItems
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
