@@ -1,0 +1,3 @@
+$ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" "$BASE_URL/title/Pride%20and%20Prejudice"
+{"8":{"author":"Jane Austen","title":"Pride and Prejudice","reviews":{}}}
+HTTP_STATUS=200

@@ -1,0 +1,42 @@
+$ node --version
+v20.20.2
+
+$ docker --version
+Docker version 26.1.5+dfsg1, build a72d7cd
+
+$ docker ps
+CONTAINER ID   IMAGE                COMMAND                  CREATED             STATUS                    PORTS                                   NAMES
+d13ffbac6000   mongo:7              "docker-entrypoint.s…"   49 minutes ago      Up 49 minutes (healthy)   27017/tcp                               backend-nodejs-capstone-test-mongo-1
+f86976fd1a27   coursera-frontend    "/docker-entrypoint.…"   About an hour ago   Up About an hour          0.0.0.0:8080->80/tcp, :::8080->80/tcp   coursera-frontend-1
+a9bc4cfab31d   coursera-backend     "docker-entrypoint.s…"   About an hour ago   Up About an hour          3060/tcp                                coursera-backend-1
+7c8b3c7bbd39   coursera-sentiment   "docker-entrypoint.s…"   About an hour ago   Up About an hour          3061/tcp                                coursera-sentiment-1
+ed4ef1621ba0   mongo:7              "docker-entrypoint.s…"   3 hours ago         Up 3 hours (healthy)      27017/tcp                               coursera-mongo-1
+
+$ command -v ibmcloud
+ibmcloud: not installed
+
+$ command -v tkn
+tkn: not installed
+
+$ kubectl config current-context
+kind-kind
+
+$ gh auth status
+github.com
+  ✓ Logged in to github.com account Annwyn1703 (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+  ✓ Logged in to github.com account andbseatos17 (keyring)
+  - Active account: false
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'admin:public_key', 'gist', 'read:org', 'repo'
+
+  ✓ Logged in to github.com account AnBinh1703 (keyring)
+  - Active account: false
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'project', 'read:org', 'repo', 'workflow'

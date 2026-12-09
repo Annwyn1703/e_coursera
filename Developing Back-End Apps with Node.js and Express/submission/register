@@ -1,0 +1,3 @@
+$ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" -X POST "$BASE_URL/register" -H "Content-Type: application/json" -d '{"username":"an_bookreview_test_1796810305","password":"[REDACTED]"}'
+{"message":"User registered successfully","username":"an_bookreview_test_1796810305"}
+HTTP_STATUS=201

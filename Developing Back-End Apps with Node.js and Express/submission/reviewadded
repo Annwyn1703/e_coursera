@@ -1,0 +1,11 @@
+$ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" -X PUT "$BASE_URL/customer/auth/review/1" -H "Authorization: Bearer [REDACTED]" -H "Content-Type: application/json" -d '{"review":"An engaging book with a compelling story and memorable characters."}'
+{"message":"Review added","isbn":"1"}
+HTTP_STATUS=201
+
+$ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" -X PUT "$BASE_URL/customer/auth/review/1" -H "Authorization: Bearer [REDACTED]" -H "Content-Type: application/json" -d '{"review":"Updated test review."}'
+{"message":"Review updated","isbn":"1"}
+HTTP_STATUS=200
+
+$ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" "$BASE_URL/review/1"
+{"an_bookreview_test_1796810305":"Updated test review."}
+HTTP_STATUS=200

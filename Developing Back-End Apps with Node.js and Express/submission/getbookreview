@@ -1,0 +1,3 @@
+$ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" "$BASE_URL/review/1"
+{}
+HTTP_STATUS=200
