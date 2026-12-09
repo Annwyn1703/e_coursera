@@ -2,6 +2,9 @@
 
 Independent workspace for the IBM Coursera Tax Calculator final project.
 
+Student: Duong Binh An (`Annwyn1703`).
+
+- Public repository: https://github.com/Annwyn1703/tax-calculator
 - `agile/EPIC.md` and `agile/USER_STORIES.md` contain planning artifacts.
 - `tax-calculator/` is reserved for the official JavaScript starter from the Skills Network lab.
 - `submission/` contains the rubric status and verified environment evidence.

@@ -1,3 +1,4 @@
+# Capture environment: BASE_URL=http://127.0.0.1:5000 (set by the executed evidence script)
 $ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" "$BASE_URL/author/Chinua%20Achebe"
 {"1":{"author":"Chinua Achebe","title":"Things Fall Apart","reviews":{}}}
 HTTP_STATUS=200

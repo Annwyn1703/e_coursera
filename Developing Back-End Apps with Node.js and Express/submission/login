@@ -1,3 +1,4 @@
+# Capture environment: BASE_URL=http://127.0.0.1:5000 (set by the executed evidence script)
 $ curl -sS -w "\nHTTP_STATUS=%{http_code}\n" -X POST "$BASE_URL/customer/login" -H "Content-Type: application/json" -d '{"username":"an_bookreview_test_1796810305","password":"[REDACTED]"}'
 {"message":"Login successful","username":"an_bookreview_test_1796810305","token":"[REDACTED]"}
 HTTP_STATUS=200

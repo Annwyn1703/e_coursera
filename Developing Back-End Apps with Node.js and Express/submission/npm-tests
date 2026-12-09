@@ -1,0 +1,60 @@
+$ npm test
+
+> bookshop@1.0.1 test
+> node --test
+
+TAP version 13
+# Subtest: GET / returns the unchanged ten-book catalog
+ok 1 - GET / returns the unchanged ten-book catalog
+  ---
+  duration_ms: 17.023507
+  ...
+# Subtest: ISBN lookup returns an existing book and 404 for an unknown ISBN
+ok 2 - ISBN lookup returns an existing book and 404 for an unknown ISBN
+  ---
+  duration_ms: 4.50752
+  ...
+# Subtest: author and title searches decode and compare case-insensitively
+ok 3 - author and title searches decode and compare case-insensitively
+  ---
+  duration_ms: 3.843491
+  ...
+# Subtest: initial reviews are returned without inventing review data
+ok 4 - initial reviews are returned without inventing review data
+  ---
+  duration_ms: 2.49669
+  ...
+# Subtest: registration validates fields, stores one user, and rejects duplicates
+ok 5 - registration validates fields, stores one user, and rejects duplicates
+  ---
+  duration_ms: 39.694819
+  ...
+# Subtest: login issues a usable JWT and rejects invalid credentials
+ok 6 - login issues a usable JWT and rejects invalid credentials
+  ---
+  duration_ms: 50.947443
+  ...
+# Subtest: review routes require a valid JWT and persist add/update/delete for only its owner
+ok 7 - review routes require a valid JWT and persist add/update/delete for only its owner
+  ---
+  duration_ms: 57.949211
+  ...
+# Subtest: four Axios helpers retrieve books by callback, ISBN, author, and title
+ok 8 - four Axios helpers retrieve books by callback, ISBN, author, and title
+  ---
+  duration_ms: 9.971984
+  ...
+# Subtest: concurrent catalog reads return the full dataset
+ok 9 - concurrent catalog reads return the full dataset
+  ---
+  duration_ms: 8.187096
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 306.472868
