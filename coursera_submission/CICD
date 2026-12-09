@@ -1,0 +1,920 @@
+$ gh run view 48257150612 --repo Annwyn1703/e_coursera --log
+frontend	Set up job	﻿2026-12-09T08:02:20.9587067Z Current runner version: '2.338.2'
+frontend	Set up job	2026-12-09T08:02:20.9622075Z ##[group]Runner Image Provisioner
+frontend	Set up job	2026-12-09T08:02:20.9623565Z Hosted Compute Agent
+frontend	Set up job	2026-12-09T08:02:20.9624660Z Version: 20261111.635
+frontend	Set up job	2026-12-09T08:02:20.9625735Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+frontend	Set up job	2026-12-09T08:02:20.9627057Z Build Date: 2026-11-11T01:49:01Z
+frontend	Set up job	2026-12-09T08:02:20.9628180Z Worker ID: {226aab12-aa6c-4f33-98e9-e482e3dae7a3}
+frontend	Set up job	2026-12-09T08:02:20.9629342Z Region: centralus
+frontend	Set up job	2026-12-09T08:02:20.9630381Z Cloud: Azure
+frontend	Set up job	2026-12-09T08:02:20.9631378Z ##[endgroup]
+frontend	Set up job	2026-12-09T08:02:20.9634211Z ##[group]Operating System
+frontend	Set up job	2026-12-09T08:02:20.9635292Z Ubuntu
+frontend	Set up job	2026-12-09T08:02:20.9636129Z 26.04.1
+frontend	Set up job	2026-12-09T08:02:20.9637076Z LTS
+frontend	Set up job	2026-12-09T08:02:20.9637989Z ##[endgroup]
+frontend	Set up job	2026-12-09T08:02:20.9639047Z ##[group]Runner Image
+frontend	Set up job	2026-12-09T08:02:20.9640143Z Image: ubuntu-26.04
+frontend	Set up job	2026-12-09T08:02:20.9641065Z Version: 20261129.15.1
+frontend	Set up job	2026-12-09T08:02:20.9643439Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+frontend	Set up job	2026-12-09T08:02:20.9647300Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+frontend	Set up job	2026-12-09T08:02:20.9649164Z ##[endgroup]
+frontend	Set up job	2026-12-09T08:02:20.9651201Z ##[group]GITHUB_TOKEN Permissions
+frontend	Set up job	2026-12-09T08:02:20.9671617Z Contents: read
+frontend	Set up job	2026-12-09T08:02:20.9673591Z Metadata: read
+frontend	Set up job	2026-12-09T08:02:20.9674690Z Packages: read
+frontend	Set up job	2026-12-09T08:02:20.9675690Z ##[endgroup]
+frontend	Set up job	2026-12-09T08:02:20.9678939Z Secret source: Actions
+frontend	Set up job	2026-12-09T08:02:20.9680560Z Cache mode: write
+frontend	Set up job	2026-12-09T08:02:20.9682433Z Prepare workflow directory
+frontend	Set up job	2026-12-09T08:02:21.0359467Z Prepare all required actions
+frontend	Set up job	2026-12-09T08:02:21.0431688Z Getting action download info
+frontend	Set up job	2026-12-09T08:02:21.3569561Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+frontend	Set up job	2026-12-09T08:02:21.4559031Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+frontend	Set up job	2026-12-09T08:02:21.6381393Z Complete job name: frontend
+frontend	Run actions/checkout@v4	﻿2026-12-09T08:02:21.7235245Z ##[group]Run actions/checkout@v4
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7236242Z with:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7236736Z   repository: Annwyn1703/e_coursera
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7240444Z   token: ***
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7240934Z   ssh-strict: true
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7241406Z   ssh-user: git
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7241879Z   persist-credentials: true
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7242401Z   clean: true
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7243038Z   sparse-checkout-cone-mode: true
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7243604Z   fetch-depth: 1
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7244061Z   fetch-tags: false
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7244517Z   show-progress: true
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7244991Z   lfs: false
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7245426Z   submodules: false
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7245893Z   set-safe-directory: true
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7246426Z   allow-unsafe-pr-checkout: false
+frontend	Run actions/checkout@v4	2026-12-09T08:02:21.7247216Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0159949Z Syncing repository: Annwyn1703/e_coursera
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0161974Z ##[group]Getting Git version info
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0163212Z Working directory is '/home/runner/work/e_coursera/e_coursera'
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0164580Z [command]/usr/bin/git version
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0165210Z git version 2.56.1
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0167041Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0172334Z Temporarily overriding HOME='/home/runner/work/_temp/11062874-2372-4aed-8cc8-d619c6c3a8e9' before making global git config changes
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0174543Z Adding repository directory to the temporary git global config as a safe directory
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0176066Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/e_coursera/e_coursera
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0182144Z Deleting the contents of '/home/runner/work/e_coursera/e_coursera'
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0184632Z ##[group]Initializing the repository
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0186602Z [command]/usr/bin/git init /home/runner/work/e_coursera/e_coursera
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0244721Z hint: Using 'master' as the name for the initial branch. This default branch name
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0247044Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0249221Z hint: to use in all of your new repositories, which will suppress this warning,
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0250711Z hint: call:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0251728Z hint:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0253092Z hint: 	git config --global init.defaultBranch <name>
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0254644Z hint:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0256089Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0258449Z hint: 'development'. The just-created branch can be renamed via this command:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0260472Z hint:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0261724Z hint: 	git branch -m <name>
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0264654Z hint:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0266261Z hint: Disable this message with "git config set advice.defaultBranchName false"
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0268813Z Initialized empty Git repository in /home/runner/work/e_coursera/e_coursera/.git/
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.0274257Z [command]/usr/bin/git remote add origin https://github.com/Annwyn1703/e_coursera
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1372214Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1374464Z ##[group]Disabling automatic garbage collection
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1376182Z [command]/usr/bin/git config --local gc.auto 0
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1379892Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1381534Z ##[group]Setting up auth
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1383846Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1389226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1395048Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1400928Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1493097Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1529491Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1811805Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1854463Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1856100Z ##[group]Fetching the repository
+frontend	Run actions/checkout@v4	2026-12-09T08:02:22.1867344Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1:refs/remotes/origin/main
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.3902217Z From https://github.com/Annwyn1703/e_coursera
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.3903224Z  * [new ref]         4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1 -> origin/main
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.3908638Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.3909755Z ##[group]Determining the checkout info
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.3911293Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.3917152Z [command]/usr/bin/git sparse-checkout disable
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.3969457Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.4001229Z ##[group]Checking out the ref
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.4005883Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.5784457Z Switched to a new branch 'main'
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.5793824Z branch 'main' set up to track 'origin/main'.
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.5825670Z ##[endgroup]
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.5875190Z [command]/usr/bin/git log -1 --format=%H
+frontend	Run actions/checkout@v4	2026-12-09T08:02:23.5902965Z 4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1
+frontend	Run actions/setup-node@v4	﻿2026-12-09T08:02:23.6222450Z ##[group]Run actions/setup-node@v4
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6223020Z with:
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6223273Z   node-version: 20
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6223533Z   cache: npm
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6223888Z   cache-dependency-path: secondChance-frontend/package-lock.json
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6224315Z   always-auth: false
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6224595Z   check-latest: false
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6227422Z   token: ***
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.6227685Z ##[endgroup]
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.7764686Z Attempting to download 20...
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.7912177Z (node:2164) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:23.7918547Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:24.6592023Z Acquiring 20.20.2 - x64 from https://github.com/actions/node-versions/releases/download/20.20.2-23521894959/node-20.20.2-linux-x64.tar.gz
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:25.2451283Z Extracting ...
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:25.2594597Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/c0c1aebe-d6bd-45d2-a1d1-3f8d8f4801c7 -f /home/runner/work/_temp/74570d31-1f77-40f1-b978-14aa8e5af571
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:26.0124155Z Adding to the cache ...
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.0444772Z ##[group]Environment details
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.4144295Z node: v20.20.2
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.4155732Z npm: 10.8.2
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.4193478Z yarn: 1.22.22
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.4195373Z ##[endgroup]
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.4233490Z [command]/opt/hostedtoolcache/node/20.20.2/x64/bin/npm config get cache
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.5803518Z /home/runner/.npm
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.7674613Z Cache hit for: node-cache-Linux-x64-npm-a1bb7f3c137573721aff991cfb23b8b63d3025ad587564754c5f8a0068e3501c
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:28.7734641Z (node:2164) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:29.8174219Z Received 69468062 of 69468062 (100.0%), 77.8 MBs/sec
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:29.8176329Z Cache Size: ~66 MB (69468062 B)
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:29.8217796Z [command]/usr/bin/tar -xf /home/runner/work/_temp/5df0043e-bd86-4db1-8b41-34b58e96d0c5/cache.tzst -P -C /home/runner/work/e_coursera/e_coursera --use-compress-program unzstd
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:30.4134280Z Cache restored successfully
+frontend	Run actions/setup-node@v4	2026-12-09T08:02:30.4203882Z Cache restored from key: node-cache-Linux-x64-npm-a1bb7f3c137573721aff991cfb23b8b63d3025ad587564754c5f8a0068e3501c
+frontend	Run npm ci	﻿2026-12-09T08:02:30.4611594Z ##[group]Run npm ci
+frontend	Run npm ci	2026-12-09T08:02:30.4612033Z [36;1mnpm ci[0m
+frontend	Run npm ci	2026-12-09T08:02:30.4662677Z shell: /usr/bin/bash -e {0}
+frontend	Run npm ci	2026-12-09T08:02:30.4663385Z ##[endgroup]
+frontend	Run npm ci	2026-12-09T08:02:37.2356124Z npm warn deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+frontend	Run npm ci	2026-12-09T08:02:37.2900731Z npm warn deprecated @babel/plugin-proposal-private-methods@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-methods instead.
+frontend	Run npm ci	2026-12-09T08:02:37.2905130Z npm warn deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead.
+frontend	Run npm ci	2026-12-09T08:02:37.2926765Z npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
+frontend	Run npm ci	2026-12-09T08:02:37.2976703Z npm warn deprecated @babel/plugin-proposal-numeric-separator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
+frontend	Run npm ci	2026-12-09T08:02:37.4048124Z npm warn deprecated rollup-plugin-terser@7.0.2: This package has been deprecated and is no longer maintained. Please use @rollup/plugin-terser
+frontend	Run npm ci	2026-12-09T08:02:37.4380724Z npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+frontend	Run npm ci	2026-12-09T08:02:37.4926051Z npm warn deprecated abab@2.0.6: Use your platform's native atob() and btoa() methods instead
+frontend	Run npm ci	2026-12-09T08:02:37.5005384Z npm warn deprecated @babel/plugin-proposal-private-property-in-object@7.21.11: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-property-in-object instead.
+frontend	Run npm ci	2026-12-09T08:02:37.5024256Z npm warn deprecated @babel/plugin-proposal-optional-chaining@7.21.0: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead.
+frontend	Run npm ci	2026-12-09T08:02:37.6612447Z npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+frontend	Run npm ci	2026-12-09T08:02:37.6945002Z npm warn deprecated domexception@2.0.1: Use your platform's native DOMException instead
+frontend	Run npm ci	2026-12-09T08:02:37.7163525Z npm warn deprecated w3c-hr-time@1.0.2: Use your platform's native performance.now() and performance.timeOrigin.
+frontend	Run npm ci	2026-12-09T08:02:37.7978720Z npm warn deprecated q@1.5.1: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+frontend	Run npm ci	2026-12-09T08:02:37.8010683Z npm warn deprecated
+frontend	Run npm ci	2026-12-09T08:02:37.8012215Z npm warn deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+frontend	Run npm ci	2026-12-09T08:02:37.8345984Z npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+frontend	Run npm ci	2026-12-09T08:02:38.6394598Z npm warn deprecated workbox-cacheable-response@6.6.0: workbox-background-sync@6.6.0
+frontend	Run npm ci	2026-12-09T08:02:39.4364367Z npm warn deprecated svgo@1.3.2: This SVGO version is no longer supported. Upgrade to v2.x.x.
+frontend	Run npm ci	2026-12-09T08:02:41.5465511Z npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+frontend	Run npm ci	2026-12-09T08:02:50.1753544Z 
+frontend	Run npm ci	2026-12-09T08:02:50.1763261Z added 1599 packages, and audited 1600 packages in 20s
+frontend	Run npm ci	2026-12-09T08:02:50.1783545Z 
+frontend	Run npm ci	2026-12-09T08:02:50.1803614Z 284 packages are looking for funding
+frontend	Run npm ci	2026-12-09T08:02:50.1806767Z   run `npm fund` for details
+frontend	Run npm ci	2026-12-09T08:02:50.4629773Z 
+frontend	Run npm ci	2026-12-09T08:02:50.4630844Z 61 vulnerabilities (4 low, 39 moderate, 17 high, 1 critical)
+frontend	Run npm ci	2026-12-09T08:02:50.4631674Z 
+frontend	Run npm ci	2026-12-09T08:02:50.4632435Z To address issues that do not require attention, run:
+frontend	Run npm ci	2026-12-09T08:02:50.4633727Z   npm audit fix
+frontend	Run npm ci	2026-12-09T08:02:50.4634276Z 
+frontend	Run npm ci	2026-12-09T08:02:50.4653768Z To address all issues (including breaking changes), run:
+frontend	Run npm ci	2026-12-09T08:02:50.4660286Z   npm audit fix --force
+frontend	Run npm ci	2026-12-09T08:02:50.4660941Z 
+frontend	Run npm ci	2026-12-09T08:02:50.4661362Z Run `npm audit` for details.
+frontend	Run npm run build	﻿2026-12-09T08:02:50.5388568Z ##[group]Run npm run build
+frontend	Run npm run build	2026-12-09T08:02:50.5388904Z [36;1mnpm run build[0m
+frontend	Run npm run build	2026-12-09T08:02:50.5425298Z shell: /usr/bin/bash -e {0}
+frontend	Run npm run build	2026-12-09T08:02:50.5425608Z ##[endgroup]
+frontend	Run npm run build	2026-12-09T08:02:50.6600792Z 
+frontend	Run npm run build	2026-12-09T08:02:50.6601535Z > secondchanceitems-frontend@0.1.0 build
+frontend	Run npm run build	2026-12-09T08:02:50.6602678Z > react-scripts build
+frontend	Run npm run build	2026-12-09T08:02:50.6603481Z 
+frontend	Run npm run build	2026-12-09T08:02:51.9407281Z Creating an optimized production build...
+frontend	Run npm run build	2026-12-09T08:03:03.4410222Z Compiled successfully.
+frontend	Run npm run build	2026-12-09T08:03:03.4410816Z 
+frontend	Run npm run build	2026-12-09T08:03:03.4411356Z File sizes after gzip:
+frontend	Run npm run build	2026-12-09T08:03:03.4411932Z 
+frontend	Run npm run build	2026-12-09T08:03:03.4567219Z   56.99 kB  build/static/js/main.222f1422.js
+frontend	Run npm run build	2026-12-09T08:03:03.4583858Z   32.83 kB  build/static/css/main.ddad3b6a.css
+frontend	Run npm run build	2026-12-09T08:03:03.4603008Z 
+frontend	Run npm run build	2026-12-09T08:03:03.4603824Z The project was built assuming it is hosted at /.
+frontend	Run npm run build	2026-12-09T08:03:03.4623770Z You can control this with the homepage field in your package.json.
+frontend	Run npm run build	2026-12-09T08:03:03.4628847Z 
+frontend	Run npm run build	2026-12-09T08:03:03.4629429Z The build folder is ready to be deployed.
+frontend	Run npm run build	2026-12-09T08:03:03.4630434Z You may serve it with a static server:
+frontend	Run npm run build	2026-12-09T08:03:03.4631057Z 
+frontend	Run npm run build	2026-12-09T08:03:03.4631583Z   npm install -g serve
+frontend	Run npm run build	2026-12-09T08:03:03.4632696Z   serve -s build
+frontend	Run npm run build	2026-12-09T08:03:03.4637941Z 
+frontend	Run npm run build	2026-12-09T08:03:03.4638504Z Find out more about deployment here:
+frontend	Run npm run build	2026-12-09T08:03:03.4639132Z 
+frontend	Run npm run build	2026-12-09T08:03:03.4639563Z   https://cra.link/deployment
+frontend	Run npm run build	2026-12-09T08:03:03.4640125Z 
+frontend	Post Run actions/setup-node@v4	﻿2026-12-09T08:03:03.5211576Z Post job cleanup.
+frontend	Post Run actions/setup-node@v4	2026-12-09T08:03:03.6528065Z (node:2297) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+frontend	Post Run actions/setup-node@v4	2026-12-09T08:03:03.6530022Z (Use `node --trace-deprecation ...` to show where the warning was created)
+frontend	Post Run actions/setup-node@v4	2026-12-09T08:03:03.6533042Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-a1bb7f3c137573721aff991cfb23b8b63d3025ad587564754c5f8a0068e3501c, not saving cache.
+frontend	Post Run actions/checkout@v4	﻿2026-12-09T08:03:03.6694715Z Post job cleanup.
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.7603609Z [command]/usr/bin/git version
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.7649110Z git version 2.56.1
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.7692064Z Temporarily overriding HOME='/home/runner/work/_temp/bb661381-a1a8-443c-b8cb-43dcd048457c' before making global git config changes
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.7694293Z Adding repository directory to the temporary git global config as a safe directory
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.7700491Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/e_coursera/e_coursera
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.7746985Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.7789234Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.8084233Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.8110565Z http.https://github.com/.extraheader
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.8134686Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.8177082Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.8636465Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+frontend	Post Run actions/checkout@v4	2026-12-09T08:03:03.8666661Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+frontend	Complete job	﻿2026-12-09T08:03:03.9295305Z Cleaning up orphan processes
+frontend	Complete job	2026-12-09T08:03:03.9701785Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+backend	Set up job	﻿2026-12-09T08:02:21.3130134Z Current runner version: '2.338.2'
+backend	Set up job	2026-12-09T08:02:21.3158525Z ##[group]Runner Image Provisioner
+backend	Set up job	2026-12-09T08:02:21.3159526Z Hosted Compute Agent
+backend	Set up job	2026-12-09T08:02:21.3160366Z Version: 20261111.635
+backend	Set up job	2026-12-09T08:02:21.3161171Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+backend	Set up job	2026-12-09T08:02:21.3162063Z Build Date: 2026-11-11T01:49:01Z
+backend	Set up job	2026-12-09T08:02:21.3163015Z Worker ID: {eb8fbc1c-0eb5-4917-a7d8-61d8bf8f3396}
+backend	Set up job	2026-12-09T08:02:21.3163889Z Region: westus2
+backend	Set up job	2026-12-09T08:02:21.3164514Z Cloud: Azure
+backend	Set up job	2026-12-09T08:02:21.3165229Z ##[endgroup]
+backend	Set up job	2026-12-09T08:02:21.3166844Z ##[group]Operating System
+backend	Set up job	2026-12-09T08:02:21.3167963Z Ubuntu
+backend	Set up job	2026-12-09T08:02:21.3168592Z 26.04.1
+backend	Set up job	2026-12-09T08:02:21.3169215Z LTS
+backend	Set up job	2026-12-09T08:02:21.3169899Z ##[endgroup]
+backend	Set up job	2026-12-09T08:02:21.3170543Z ##[group]Runner Image
+backend	Set up job	2026-12-09T08:02:21.3171326Z Image: ubuntu-26.04
+backend	Set up job	2026-12-09T08:02:21.3172008Z Version: 20261129.15.1
+backend	Set up job	2026-12-09T08:02:21.3173314Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+backend	Set up job	2026-12-09T08:02:21.3175512Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+backend	Set up job	2026-12-09T08:02:21.3176829Z ##[endgroup]
+backend	Set up job	2026-12-09T08:02:21.3178538Z ##[group]GITHUB_TOKEN Permissions
+backend	Set up job	2026-12-09T08:02:21.3180636Z Contents: read
+backend	Set up job	2026-12-09T08:02:21.3181468Z Metadata: read
+backend	Set up job	2026-12-09T08:02:21.3182743Z Packages: read
+backend	Set up job	2026-12-09T08:02:21.3183469Z ##[endgroup]
+backend	Set up job	2026-12-09T08:02:21.3186106Z Secret source: Actions
+backend	Set up job	2026-12-09T08:02:21.3187613Z Cache mode: write
+backend	Set up job	2026-12-09T08:02:21.3188478Z Prepare workflow directory
+backend	Set up job	2026-12-09T08:02:21.3567465Z Prepare all required actions
+backend	Set up job	2026-12-09T08:02:21.3623283Z Getting action download info
+backend	Set up job	2026-12-09T08:02:21.8000860Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+backend	Set up job	2026-12-09T08:02:21.9101415Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+backend	Set up job	2026-12-09T08:02:22.1549685Z Complete job name: backend
+backend	Run actions/checkout@v4	﻿2026-12-09T08:02:22.2229642Z ##[group]Run actions/checkout@v4
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2230408Z with:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2230815Z   repository: Annwyn1703/e_coursera
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2234303Z   token: ***
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2234705Z   ssh-strict: true
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2235108Z   ssh-user: git
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2235507Z   persist-credentials: true
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2235945Z   clean: true
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2236346Z   sparse-checkout-cone-mode: true
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2236806Z   fetch-depth: 1
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2237340Z   fetch-tags: false
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2237747Z   show-progress: true
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2238172Z   lfs: false
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2238550Z   submodules: false
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2238955Z   set-safe-directory: true
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2239398Z   allow-unsafe-pr-checkout: false
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.2240020Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4456573Z Syncing repository: Annwyn1703/e_coursera
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4459171Z ##[group]Getting Git version info
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4460269Z Working directory is '/home/runner/work/e_coursera/e_coursera'
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4461890Z [command]/usr/bin/git version
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4462741Z git version 2.56.1
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4465056Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4472779Z Temporarily overriding HOME='/home/runner/work/_temp/7b80d6b3-1c85-460c-9e7d-04dd5d4e24e2' before making global git config changes
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4475249Z Adding repository directory to the temporary git global config as a safe directory
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4477456Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/e_coursera/e_coursera
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4480159Z Deleting the contents of '/home/runner/work/e_coursera/e_coursera'
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4481731Z ##[group]Initializing the repository
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4482833Z [command]/usr/bin/git init /home/runner/work/e_coursera/e_coursera
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4759441Z hint: Using 'master' as the name for the initial branch. This default branch name
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4760764Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4762285Z hint: to use in all of your new repositories, which will suppress this warning,
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4763018Z hint: call:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4763476Z hint:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4764003Z hint: 	git config --global init.defaultBranch <name>
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4764997Z hint:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4765592Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4766779Z hint: 'development'. The just-created branch can be renamed via this command:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4768175Z hint:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4768957Z hint: 	git branch -m <name>
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4769749Z hint:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4770776Z hint: Disable this message with "git config set advice.defaultBranchName false"
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4772568Z Initialized empty Git repository in /home/runner/work/e_coursera/e_coursera/.git/
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4782185Z [command]/usr/bin/git remote add origin https://github.com/Annwyn1703/e_coursera
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4823130Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4824393Z ##[group]Disabling automatic garbage collection
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4825684Z [command]/usr/bin/git config --local gc.auto 0
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4854481Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4855788Z ##[group]Setting up auth
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4860623Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.4889307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6001296Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6004472Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6008086Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6012937Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6015698Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6023875Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6024784Z ##[group]Fetching the repository
+backend	Run actions/checkout@v4	2026-12-09T08:02:22.6032650Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1:refs/remotes/origin/main
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4012898Z From https://github.com/Annwyn1703/e_coursera
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4013996Z  * [new ref]         4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1 -> origin/main
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4025626Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4026305Z ##[group]Determining the checkout info
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4027110Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4027559Z [command]/usr/bin/git sparse-checkout disable
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4071564Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4097850Z ##[group]Checking out the ref
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.4100507Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.5647343Z Switched to a new branch 'main'
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.5667769Z branch 'main' set up to track 'origin/main'.
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.5682562Z ##[endgroup]
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.5724218Z [command]/usr/bin/git log -1 --format=%H
+backend	Run actions/checkout@v4	2026-12-09T08:02:25.5747528Z 4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1
+backend	Run actions/setup-node@v4	﻿2026-12-09T08:02:25.5990053Z ##[group]Run actions/setup-node@v4
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5990380Z with:
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5990599Z   node-version: 20
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5990817Z   cache: npm
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5991117Z   cache-dependency-path: secondChance-backend/package-lock.json
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5991469Z   always-auth: false
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5991717Z   check-latest: false
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5994243Z   token: ***
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.5994457Z ##[endgroup]
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.7707465Z Attempting to download 20...
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.7877990Z (node:2070) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend	Run actions/setup-node@v4	2026-12-09T08:02:25.7879138Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend	Run actions/setup-node@v4	2026-12-09T08:02:26.3084767Z Acquiring 20.20.2 - x64 from https://github.com/actions/node-versions/releases/download/20.20.2-23521894959/node-20.20.2-linux-x64.tar.gz
+backend	Run actions/setup-node@v4	2026-12-09T08:02:26.7747797Z Extracting ...
+backend	Run actions/setup-node@v4	2026-12-09T08:02:26.7846627Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/888dea8a-f3f6-4aad-86a2-d6da3f3bbb3f -f /home/runner/work/_temp/8fa5f22a-3826-4754-87e1-9ecb3b51fa1f
+backend	Run actions/setup-node@v4	2026-12-09T08:02:27.5078160Z Adding to the cache ...
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.2427749Z ##[group]Environment details
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.4891117Z node: v20.20.2
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.4892110Z npm: 10.8.2
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.4892985Z yarn: 1.22.22
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.4894072Z ##[endgroup]
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.4910121Z [command]/opt/hostedtoolcache/node/20.20.2/x64/bin/npm config get cache
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.5934188Z /home/runner/.npm
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.8478433Z Cache hit for: node-cache-Linux-x64-npm-5909e9bc38ce7d8803a49cf2c045e272b66b050c611aa7a20997ed0f323cd27e
+backend	Run actions/setup-node@v4	2026-12-09T08:02:30.8526818Z (node:2070) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+backend	Run actions/setup-node@v4	2026-12-09T08:02:32.1206839Z Received 12217120 of 12217120 (100.0%), 11.8 MBs/sec
+backend	Run actions/setup-node@v4	2026-12-09T08:02:32.1210645Z Cache Size: ~12 MB (12217120 B)
+backend	Run actions/setup-node@v4	2026-12-09T08:02:32.1242541Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4a658ba6-55a1-4859-ae2e-de1362af0a29/cache.tzst -P -C /home/runner/work/e_coursera/e_coursera --use-compress-program unzstd
+backend	Run actions/setup-node@v4	2026-12-09T08:02:32.1949123Z Cache restored successfully
+backend	Run actions/setup-node@v4	2026-12-09T08:02:32.1956135Z Cache restored from key: node-cache-Linux-x64-npm-5909e9bc38ce7d8803a49cf2c045e272b66b050c611aa7a20997ed0f323cd27e
+backend	Run npm ci	﻿2026-12-09T08:02:32.2168457Z ##[group]Run npm ci
+backend	Run npm ci	2026-12-09T08:02:32.2168724Z [36;1mnpm ci[0m
+backend	Run npm ci	2026-12-09T08:02:32.2203609Z shell: /usr/bin/bash -e {0}
+backend	Run npm ci	2026-12-09T08:02:32.2203868Z ##[endgroup]
+backend	Run npm ci	2026-12-09T08:02:33.3093689Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+backend	Run npm ci	2026-12-09T08:02:33.3449232Z npm warn deprecated supertest@6.3.4: Please upgrade to supertest v7.1.3+, see release notes at https://github.com/forwardemail/supertest/releases/tag/v7.1.3 - maintenance is supported by Forward Email @ https://forwardemail.net
+backend	Run npm ci	2026-12-09T08:02:33.4189602Z npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+backend	Run npm ci	2026-12-09T08:02:33.5893252Z npm warn deprecated @sinonjs/text-encoding@0.7.3: Deprecated: no longer maintained and no longer used by Sinon packages. See
+backend	Run npm ci	2026-12-09T08:02:33.5894807Z npm warn deprecated   https://github.com/sinonjs/nise/issues/243 for replacement details.
+backend	Run npm ci	2026-12-09T08:02:33.6219442Z npm warn deprecated superagent@8.1.2: Please upgrade to superagent v10.2.2+, see release notes at https://github.com/forwardemail/superagent/releases/tag/v10.2.2 - maintenance is supported by Forward Email @ https://forwardemail.net
+backend	Run npm ci	2026-12-09T08:02:34.1328005Z 
+backend	Run npm ci	2026-12-09T08:02:34.1329049Z added 330 packages, and audited 331 packages in 2s
+backend	Run npm ci	2026-12-09T08:02:34.1329831Z 
+backend	Run npm ci	2026-12-09T08:02:34.1330332Z 86 packages are looking for funding
+backend	Run npm ci	2026-12-09T08:02:34.1331020Z   run `npm fund` for details
+backend	Run npm ci	2026-12-09T08:02:34.1392607Z 
+backend	Run npm ci	2026-12-09T08:02:34.1404153Z 5 vulnerabilities (4 moderate, 1 high)
+backend	Run npm ci	2026-12-09T08:02:34.1405077Z 
+backend	Run npm ci	2026-12-09T08:02:34.1405552Z To address issues that do not require attention, run:
+backend	Run npm ci	2026-12-09T08:02:34.1406169Z   npm audit fix
+backend	Run npm ci	2026-12-09T08:02:34.1406519Z 
+backend	Run npm ci	2026-12-09T08:02:34.1407239Z To address all issues (including breaking changes), run:
+backend	Run npm ci	2026-12-09T08:02:34.1407843Z   npm audit fix --force
+backend	Run npm ci	2026-12-09T08:02:34.1408197Z 
+backend	Run npm ci	2026-12-09T08:02:34.1408534Z Run `npm audit` for details.
+backend	Run npm test	﻿2026-12-09T08:02:34.1601931Z ##[group]Run npm test
+backend	Run npm test	2026-12-09T08:02:34.1602184Z [36;1mnpm test[0m
+backend	Run npm test	2026-12-09T08:02:34.1631981Z shell: /usr/bin/bash -e {0}
+backend	Run npm test	2026-12-09T08:02:34.1632258Z ##[endgroup]
+backend	Run npm test	2026-12-09T08:02:34.2570798Z 
+backend	Run npm test	2026-12-09T08:02:34.2571810Z > secondchance-backend@1.0.0 test
+backend	Run npm test	2026-12-09T08:02:34.2572629Z > mocha --reporter spec
+backend	Run npm test	2026-12-09T08:02:34.2573086Z 
+backend	Run npm test	2026-12-09T08:02:34.6530620Z 
+backend	Run npm test	2026-12-09T08:02:34.6537533Z 
+backend	Run npm test	2026-12-09T08:02:34.6577985Z   SecondChance API
+backend	Run npm test	2026-12-09T08:02:34.6947724Z     ✔ lists items, fetches by ID, and filters by category
+backend	Run npm test	2026-12-09T08:02:34.7519037Z [08:02:34.669] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:34.7531171Z     req: {
+backend	Run npm test	2026-12-09T08:02:34.7547376Z       "id": 1,
+backend	Run npm test	2026-12-09T08:02:34.7551404Z       "method": "GET",
+backend	Run npm test	2026-12-09T08:02:34.7552051Z       "url": "/api/secondchance/items",
+backend	Run npm test	2026-12-09T08:02:34.7552618Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:34.7553085Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:34.7553640Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7554166Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:34.7570374Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:34.7575746Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:34.7581752Z       },
+backend	Run npm test	2026-12-09T08:02:34.7582276Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:34.7582959Z       "remotePort": 41480
+backend	Run npm test	2026-12-09T08:02:34.7583492Z     }
+backend	Run npm test	2026-12-09T08:02:34.7588602Z     res: {
+backend	Run npm test	2026-12-09T08:02:34.7589086Z       "statusCode": 200,
+backend	Run npm test	2026-12-09T08:02:34.7589603Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7590119Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:34.7590746Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:34.7591442Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:34.7592210Z         "content-length": "123",
+backend	Run npm test	2026-12-09T08:02:34.7597924Z         "etag": "W/\"7b-QihO7/b+HCfgo/q/RAP7KP4B/5M\""
+backend	Run npm test	2026-12-09T08:02:34.7598537Z       }
+backend	Run npm test	2026-12-09T08:02:34.7598950Z     }
+backend	Run npm test	2026-12-09T08:02:34.7599384Z     responseTime: 3
+backend	Run npm test	2026-12-09T08:02:34.7600291Z [08:02:34.685] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:34.7600924Z     req: {
+backend	Run npm test	2026-12-09T08:02:34.7601358Z       "id": 2,
+backend	Run npm test	2026-12-09T08:02:34.7601801Z       "method": "GET",
+backend	Run npm test	2026-12-09T08:02:34.7602341Z       "url": "/api/secondchance/items/one",
+backend	Run npm test	2026-12-09T08:02:34.7602900Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:34.7603346Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:34.7603808Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7604302Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:34.7604882Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:34.7605454Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:34.7605948Z       },
+backend	Run npm test	2026-12-09T08:02:34.7606479Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:34.7607176Z       "remotePort": 41484
+backend	Run npm test	2026-12-09T08:02:34.7622403Z     }
+backend	Run npm test	2026-12-09T08:02:34.7622875Z     res: {
+backend	Run npm test	2026-12-09T08:02:34.7623321Z       "statusCode": 200,
+backend	Run npm test	2026-12-09T08:02:34.7623824Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7624424Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:34.7625098Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:34.7640746Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:34.7641473Z         "content-length": "60",
+backend	Run npm test	2026-12-09T08:02:34.7642095Z         "etag": "W/\"3c-CHey9mXOon6/8Imj3HOwR5+rtlc\""
+backend	Run npm test	2026-12-09T08:02:34.7642677Z       }
+backend	Run npm test	2026-12-09T08:02:34.7643093Z     }
+backend	Run npm test	2026-12-09T08:02:34.7643519Z     responseTime: 4
+backend	Run npm test	2026-12-09T08:02:34.7644333Z [08:02:34.689] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:34.7644958Z     req: {
+backend	Run npm test	2026-12-09T08:02:34.7645718Z       "id": 3,
+backend	Run npm test	2026-12-09T08:02:34.7646162Z       "method": "GET",
+backend	Run npm test	2026-12-09T08:02:34.7646762Z       "url": "/api/secondchance/search?category=Office",
+backend	Run npm test	2026-12-09T08:02:34.7647505Z       "query": {
+backend	Run npm test	2026-12-09T08:02:34.7647961Z         "category": "Office"
+backend	Run npm test	2026-12-09T08:02:34.7648440Z       },
+backend	Run npm test	2026-12-09T08:02:34.7648856Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:34.7649310Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7649789Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:34.7651041Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:34.7651685Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:34.7652173Z       },
+backend	Run npm test	2026-12-09T08:02:34.7652728Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:34.7653294Z       "remotePort": 41494
+backend	Run npm test	2026-12-09T08:02:34.7653763Z     }
+backend	Run npm test	2026-12-09T08:02:34.7654176Z     res: {
+backend	Run npm test	2026-12-09T08:02:34.7654603Z       "statusCode": 200,
+backend	Run npm test	2026-12-09T08:02:34.7655076Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7655573Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:34.7656174Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:34.7656868Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:34.7657639Z         "content-length": "62",
+backend	Run npm test	2026-12-09T08:02:34.7658264Z         "etag": "W/\"3e-zphXlm+RD1q3o2nBmqfFgq4duRM\""
+backend	Run npm test	2026-12-09T08:02:34.7658837Z       }
+backend	Run npm test	2026-12-09T08:02:34.7659330Z     }
+backend	Run npm test	2026-12-09T08:02:34.7661461Z     responseTime: 1
+backend	Run npm test	2026-12-09T08:02:34.7662282Z [08:02:34.692] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:34.7662936Z     req: {
+backend	Run npm test	2026-12-09T08:02:34.7663362Z       "id": 4,
+backend	Run npm test	2026-12-09T08:02:34.7663795Z       "method": "GET",
+backend	Run npm test	2026-12-09T08:02:34.7664350Z       "url": "/api/secondchance/items/missing",
+backend	Run npm test	2026-12-09T08:02:34.7664924Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:34.7665367Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:34.7665805Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7666291Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:34.7666876Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:34.7667615Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:34.7668112Z       },
+backend	Run npm test	2026-12-09T08:02:34.7668580Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:34.7669106Z       "remotePort": 41500
+backend	Run npm test	2026-12-09T08:02:34.7669574Z     }
+backend	Run npm test	2026-12-09T08:02:34.7669978Z     res: {
+backend	Run npm test	2026-12-09T08:02:34.7670396Z       "statusCode": 404,
+backend	Run npm test	2026-12-09T08:02:34.7670877Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:34.7671364Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:34.7671948Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:34.7672650Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:34.7673295Z         "content-length": "26",
+backend	Run npm test	2026-12-09T08:02:34.7673906Z         "etag": "W/\"1a-OGCZ7mpBmq6OmUNB8wW474wfapE\""
+backend	Run npm test	2026-12-09T08:02:34.7674477Z       }
+backend	Run npm test	2026-12-09T08:02:34.7674880Z     }
+backend	Run npm test	2026-12-09T08:02:34.7675303Z     responseTime: 1
+backend	Run npm test	2026-12-09T08:02:35.2693855Z [08:02:35.031] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:35.2707560Z     req: {
+backend	Run npm test	2026-12-09T08:02:35.2708045Z       "id": 5,
+backend	Run npm test	2026-12-09T08:02:35.2708591Z       "method": "POST",
+backend	Run npm test	2026-12-09T08:02:35.2710372Z       "url": "/api/auth/register",
+backend	Run npm test	2026-12-09T08:02:35.2710886Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:35.2711318Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:35.2711753Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.2712210Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:35.2712764Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:35.2713367Z         "content-type": "application/json",
+backend	Run npm test	2026-12-09T08:02:35.2713951Z         "content-length": "103",
+backend	Run npm test	2026-12-09T08:02:35.2714440Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:35.2714913Z       },
+backend	Run npm test	2026-12-09T08:02:35.2715350Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:35.2715854Z       "remotePort": 41516
+backend	Run npm test	2026-12-09T08:02:35.2716303Z     }
+backend	Run npm test	2026-12-09T08:02:35.2716682Z     res: {
+backend	Run npm test	2026-12-09T08:02:35.2717259Z       "statusCode": 201,
+backend	Run npm test	2026-12-09T08:02:35.2717783Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.2718104Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:35.2718917Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:35.2719399Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:35.2719852Z         "content-length": "294",
+backend	Run npm test	2026-12-09T08:02:35.2720278Z         "etag": "W/\"126-9inj0Ty88r2pf8kEolMD/nAAlEg\""
+backend	Run npm test	2026-12-09T08:02:35.2720654Z       }
+backend	Run npm test	2026-12-09T08:02:35.2720889Z     }
+backend	Run npm test	2026-12-09T08:02:35.2721153Z     responseTime: 328
+backend	Run npm test	2026-12-09T08:02:35.3330100Z [08:02:35.322] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:35.3331199Z     req: {
+backend	Run npm test	2026-12-09T08:02:35.3331670Z       "id": 6,
+backend	Run npm test	2026-12-09T08:02:35.3332230Z       "method": "POST",
+backend	Run npm test	2026-12-09T08:02:35.3332802Z       "url": "/api/auth/login",
+backend	Run npm test	2026-12-09T08:02:35.3333303Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:35.3333761Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:35.3334217Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.3334705Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:35.3335286Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:35.3335932Z         "content-type": "application/json",
+backend	Run npm test	2026-12-09T08:02:35.3336513Z         "content-length": "64",
+backend	Run npm test	2026-12-09T08:02:35.3337158Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:35.3337655Z       },
+backend	Run npm test	2026-12-09T08:02:35.3338118Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:35.3338655Z       "remotePort": 41526
+backend	Run npm test	2026-12-09T08:02:35.3339133Z     }
+backend	Run npm test	2026-12-09T08:02:35.3339544Z     res: {
+backend	Run npm test	2026-12-09T08:02:35.3339973Z       "statusCode": 200,
+backend	Run npm test	2026-12-09T08:02:35.3340456Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.3340946Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:35.3341540Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:35.3342236Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:35.3342889Z         "content-length": "294",
+backend	Run npm test	2026-12-09T08:02:35.3343491Z         "etag": "W/\"126-9inj0Ty88r2pf8kEolMD/nAAlEg\""
+backend	Run npm test	2026-12-09T08:02:35.3344070Z       }
+backend	Run npm test	2026-12-09T08:02:35.3344470Z     }
+backend	Run npm test	2026-12-09T08:02:35.3344893Z     responseTime: 289
+backend	Run npm test	2026-12-09T08:02:35.3345688Z [08:02:35.327] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:35.3346316Z     req: {
+backend	Run npm test	2026-12-09T08:02:35.3346736Z       "id": 7,
+backend	Run npm test	2026-12-09T08:02:35.3347303Z       "method": "PUT",
+backend	Run npm test	2026-12-09T08:02:35.3347817Z       "url": "/api/auth/update",
+backend	Run npm test	2026-12-09T08:02:35.3348344Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:35.3348875Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:35.3349643Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.3350142Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:35.3350738Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:35.3353571Z         "authorization": "***",
+backend	Run npm test	2026-12-09T08:02:35.3354187Z         "content-type": "application/json",
+backend	Run npm test	2026-12-09T08:02:35.3354782Z         "content-length": "20",
+backend	Run npm test	2026-12-09T08:02:35.3355297Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:35.3355784Z       },
+backend	Run npm test	2026-12-09T08:02:35.3356244Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:35.3356784Z       "remotePort": 41540
+backend	Run npm test	2026-12-09T08:02:35.3357375Z     }
+backend	Run npm test	2026-12-09T08:02:35.3357781Z     res: {
+backend	Run npm test	2026-12-09T08:02:35.3358227Z       "statusCode": 200,
+backend	Run npm test	2026-12-09T08:02:35.3358704Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.3359199Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:35.3359802Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:35.3360489Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:35.3361147Z         "content-length": "48",
+backend	Run npm test	2026-12-09T08:02:35.3361759Z         "etag": "W/\"30-SCmGYdHy+9of04/pTVYYx+xL8G0\""
+backend	Run npm test	2026-12-09T08:02:35.3362335Z       }
+backend	Run npm test	2026-12-09T08:02:35.3362744Z     }
+backend	Run npm test	2026-12-09T08:02:35.3363176Z     responseTime: 3
+backend	Run npm test	2026-12-09T08:02:35.6229792Z     ✔ registers, logs in, and updates a profile using a signed JWT (928ms)
+backend	Run npm test	2026-12-09T08:02:35.6374044Z     ✔ requires authentication for upload and deletes only the authenticated owner item
+backend	Run npm test	2026-12-09T08:02:35.6375160Z 
+backend	Run npm test	2026-12-09T08:02:35.6379870Z 
+backend	Run npm test	2026-12-09T08:02:35.6380597Z   3 passing (986ms)
+backend	Run npm test	2026-12-09T08:02:35.6381228Z 
+backend	Run npm test	2026-12-09T08:02:35.8448344Z [08:02:35.622] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:35.8457377Z     req: {
+backend	Run npm test	2026-12-09T08:02:35.8457830Z       "id": 8,
+backend	Run npm test	2026-12-09T08:02:35.8458425Z       "method": "POST",
+backend	Run npm test	2026-12-09T08:02:35.8458867Z       "url": "/api/auth/login",
+backend	Run npm test	2026-12-09T08:02:35.8459215Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:35.8459523Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:35.8459839Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8460170Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:35.8460564Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:35.8461209Z         "content-type": "application/json",
+backend	Run npm test	2026-12-09T08:02:35.8461580Z         "content-length": "57",
+backend	Run npm test	2026-12-09T08:02:35.8461922Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:35.8462257Z       },
+backend	Run npm test	2026-12-09T08:02:35.8462575Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:35.8462929Z       "remotePort": 41554
+backend	Run npm test	2026-12-09T08:02:35.8463254Z     }
+backend	Run npm test	2026-12-09T08:02:35.8463555Z     res: {
+backend	Run npm test	2026-12-09T08:02:35.8463878Z       "statusCode": 401,
+backend	Run npm test	2026-12-09T08:02:35.8464204Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8464542Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:35.8464933Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:35.8465367Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:35.8465774Z         "content-length": "37",
+backend	Run npm test	2026-12-09T08:02:35.8466173Z         "etag": "W/\"25-3YG4LRpklFolV4uVOnUIRm2hZA0\""
+backend	Run npm test	2026-12-09T08:02:35.8466537Z       }
+backend	Run npm test	2026-12-09T08:02:35.8466818Z     }
+backend	Run npm test	2026-12-09T08:02:35.8467397Z     responseTime: 294
+backend	Run npm test	2026-12-09T08:02:35.8468193Z [08:02:35.624] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:35.8468767Z     req: {
+backend	Run npm test	2026-12-09T08:02:35.8469173Z       "id": 9,
+backend	Run npm test	2026-12-09T08:02:35.8469588Z       "method": "POST",
+backend	Run npm test	2026-12-09T08:02:35.8470077Z       "url": "/api/secondchance/items",
+backend	Run npm test	2026-12-09T08:02:35.8470597Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:35.8471040Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:35.8471463Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8471928Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:35.8472476Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:35.8473030Z         "connection": "close",
+backend	Run npm test	2026-12-09T08:02:35.8473548Z         "content-length": "0"
+backend	Run npm test	2026-12-09T08:02:35.8474010Z       },
+backend	Run npm test	2026-12-09T08:02:35.8474457Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:35.8474984Z       "remotePort": 41566
+backend	Run npm test	2026-12-09T08:02:35.8475442Z     }
+backend	Run npm test	2026-12-09T08:02:35.8475845Z     res: {
+backend	Run npm test	2026-12-09T08:02:35.8476257Z       "statusCode": 401,
+backend	Run npm test	2026-12-09T08:02:35.8476725Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8477395Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:35.8477995Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:35.8478655Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:35.8479454Z         "content-length": "35",
+backend	Run npm test	2026-12-09T08:02:35.8480031Z         "etag": "W/\"23-5acMW0iwqotvKDNixkkFKwa08HY\""
+backend	Run npm test	2026-12-09T08:02:35.8480588Z       }
+backend	Run npm test	2026-12-09T08:02:35.8480987Z     }
+backend	Run npm test	2026-12-09T08:02:35.8481396Z     responseTime: 0
+backend	Run npm test	2026-12-09T08:02:35.8482659Z [08:02:35.634] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:35.8483277Z     req: {
+backend	Run npm test	2026-12-09T08:02:35.8483654Z       "id": 10,
+backend	Run npm test	2026-12-09T08:02:35.8484037Z       "method": "POST",
+backend	Run npm test	2026-12-09T08:02:35.8484486Z       "url": "/api/secondchance/items",
+backend	Run npm test	2026-12-09T08:02:35.8484929Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:35.8485317Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:35.8485686Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8486079Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:35.8486638Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:35.8488864Z         "authorization": "***",
+backend	Run npm test	2026-12-09T08:02:35.8489758Z         "content-type": "multipart/form-data; boundary=--------------------------7efc95f844858dd834ae03a7",
+backend	Run npm test	2026-12-09T08:02:35.8490604Z         "content-length": "784",
+backend	Run npm test	2026-12-09T08:02:35.8491091Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:35.8491535Z       },
+backend	Run npm test	2026-12-09T08:02:35.8491981Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:35.8492691Z       "remotePort": 41582
+backend	Run npm test	2026-12-09T08:02:35.8493121Z     }
+backend	Run npm test	2026-12-09T08:02:35.8493504Z     res: {
+backend	Run npm test	2026-12-09T08:02:35.8493903Z       "statusCode": 201,
+backend	Run npm test	2026-12-09T08:02:35.8494347Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8494836Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:35.8495380Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:35.8496016Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:35.8496623Z         "content-length": "306",
+backend	Run npm test	2026-12-09T08:02:35.8497498Z         "etag": "W/\"132-mUKBjqsUAqrWtZHAYW6nDsUlOEs\""
+backend	Run npm test	2026-12-09T08:02:35.8498075Z       }
+backend	Run npm test	2026-12-09T08:02:35.8498622Z     }
+backend	Run npm test	2026-12-09T08:02:35.8499087Z     responseTime: 6
+backend	Run npm test	2026-12-09T08:02:35.8499914Z [08:02:35.636] [32mINFO[39m (2152): [36mrequest completed[39m
+backend	Run npm test	2026-12-09T08:02:35.8500542Z     req: {
+backend	Run npm test	2026-12-09T08:02:35.8500968Z       "id": 11,
+backend	Run npm test	2026-12-09T08:02:35.8501418Z       "method": "DELETE",
+backend	Run npm test	2026-12-09T08:02:35.8502083Z       "url": "/api/secondchance/items/6b190b1b5ae6d4b9185aa191",
+backend	Run npm test	2026-12-09T08:02:35.8502879Z       "query": {},
+backend	Run npm test	2026-12-09T08:02:35.8503362Z       "params": {},
+backend	Run npm test	2026-12-09T08:02:35.8503840Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8504347Z         "host": "127.0.0.1:46035",
+backend	Run npm test	2026-12-09T08:02:35.8504904Z         "accept-encoding": "gzip, deflate",
+backend	Run npm test	2026-12-09T08:02:35.8507009Z         "authorization": "***",
+backend	Run npm test	2026-12-09T08:02:35.8507473Z         "connection": "close"
+backend	Run npm test	2026-12-09T08:02:35.8507871Z       },
+backend	Run npm test	2026-12-09T08:02:35.8508246Z       "remoteAddress": "127.0.0.1",
+backend	Run npm test	2026-12-09T08:02:35.8508717Z       "remotePort": 41586
+backend	Run npm test	2026-12-09T08:02:35.8509141Z     }
+backend	Run npm test	2026-12-09T08:02:35.8509517Z     res: {
+backend	Run npm test	2026-12-09T08:02:35.8509921Z       "statusCode": 200,
+backend	Run npm test	2026-12-09T08:02:35.8510361Z       "headers": {
+backend	Run npm test	2026-12-09T08:02:35.8510822Z         "x-powered-by": "Express",
+backend	Run npm test	2026-12-09T08:02:35.8511381Z         "access-control-allow-origin": "*",
+backend	Run npm test	2026-12-09T08:02:35.8511981Z         "content-type": "application/json; charset=utf-8",
+backend	Run npm test	2026-12-09T08:02:35.8512555Z         "content-length": "26",
+backend	Run npm test	2026-12-09T08:02:35.8513096Z         "etag": "W/\"1a-XGLLoH+vBCql3HTO7bjujBPplDg\""
+backend	Run npm test	2026-12-09T08:02:35.8513622Z       }
+backend	Run npm test	2026-12-09T08:02:35.8513973Z     }
+backend	Run npm test	2026-12-09T08:02:35.8514358Z     responseTime: 1
+backend	Post Run actions/setup-node@v4	﻿2026-12-09T08:02:35.8759286Z Post job cleanup.
+backend	Post Run actions/setup-node@v4	2026-12-09T08:02:35.9759250Z (node:2165) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+backend	Post Run actions/setup-node@v4	2026-12-09T08:02:35.9760602Z (Use `node --trace-deprecation ...` to show where the warning was created)
+backend	Post Run actions/setup-node@v4	2026-12-09T08:02:35.9762154Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-5909e9bc38ce7d8803a49cf2c045e272b66b050c611aa7a20997ed0f323cd27e, not saving cache.
+backend	Post Run actions/checkout@v4	﻿2026-12-09T08:02:35.9894052Z Post job cleanup.
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0595940Z [command]/usr/bin/git version
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0632451Z git version 2.56.1
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0663853Z Temporarily overriding HOME='/home/runner/work/_temp/2e140b45-2aa5-4218-8fb5-79573841456b' before making global git config changes
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0666729Z Adding repository directory to the temporary git global config as a safe directory
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0668939Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/e_coursera/e_coursera
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0703990Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0736280Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.0977540Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.1001139Z http.https://github.com/.extraheader
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.1030814Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.1062194Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.1298591Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+backend	Post Run actions/checkout@v4	2026-12-09T08:02:36.1325623Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+backend	Complete job	﻿2026-12-09T08:02:36.1683075Z Cleaning up orphan processes
+backend	Complete job	2026-12-09T08:02:36.1974205Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+sentiment	Set up job	﻿2026-12-09T08:02:20.7634813Z Current runner version: '2.338.2'
+sentiment	Set up job	2026-12-09T08:02:20.7655757Z ##[group]Runner Image Provisioner
+sentiment	Set up job	2026-12-09T08:02:20.7656304Z Hosted Compute Agent
+sentiment	Set up job	2026-12-09T08:02:20.7656744Z Version: 20261111.635
+sentiment	Set up job	2026-12-09T08:02:20.7657124Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+sentiment	Set up job	2026-12-09T08:02:20.7657625Z Build Date: 2026-11-11T01:49:01Z
+sentiment	Set up job	2026-12-09T08:02:20.7658320Z Worker ID: {b694d8e7-9f80-409d-90a5-209a7c6fa9e5}
+sentiment	Set up job	2026-12-09T08:02:20.7658738Z Region: centralus
+sentiment	Set up job	2026-12-09T08:02:20.7659121Z Cloud: Azure
+sentiment	Set up job	2026-12-09T08:02:20.7659458Z ##[endgroup]
+sentiment	Set up job	2026-12-09T08:02:20.7660341Z ##[group]Operating System
+sentiment	Set up job	2026-12-09T08:02:20.7660749Z Ubuntu
+sentiment	Set up job	2026-12-09T08:02:20.7661067Z 26.04.1
+sentiment	Set up job	2026-12-09T08:02:20.7661417Z LTS
+sentiment	Set up job	2026-12-09T08:02:20.7661733Z ##[endgroup]
+sentiment	Set up job	2026-12-09T08:02:20.7662112Z ##[group]Runner Image
+sentiment	Set up job	2026-12-09T08:02:20.7662513Z Image: ubuntu-26.04
+sentiment	Set up job	2026-12-09T08:02:20.7662859Z Version: 20261129.15.1
+sentiment	Set up job	2026-12-09T08:02:20.7663500Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+sentiment	Set up job	2026-12-09T08:02:20.7664528Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+sentiment	Set up job	2026-12-09T08:02:20.7665132Z ##[endgroup]
+sentiment	Set up job	2026-12-09T08:02:20.7665866Z ##[group]GITHUB_TOKEN Permissions
+sentiment	Set up job	2026-12-09T08:02:20.7667181Z Contents: read
+sentiment	Set up job	2026-12-09T08:02:20.7667926Z Metadata: read
+sentiment	Set up job	2026-12-09T08:02:20.7668579Z Packages: read
+sentiment	Set up job	2026-12-09T08:02:20.7668911Z ##[endgroup]
+sentiment	Set up job	2026-12-09T08:02:20.7670495Z Secret source: Actions
+sentiment	Set up job	2026-12-09T08:02:20.7671036Z Cache mode: write
+sentiment	Set up job	2026-12-09T08:02:20.7671667Z Prepare workflow directory
+sentiment	Set up job	2026-12-09T08:02:20.7898633Z Prepare all required actions
+sentiment	Set up job	2026-12-09T08:02:20.7944350Z Getting action download info
+sentiment	Set up job	2026-12-09T08:02:21.1302962Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+sentiment	Set up job	2026-12-09T08:02:21.2377227Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+sentiment	Set up job	2026-12-09T08:02:21.4531055Z Complete job name: sentiment
+sentiment	Run actions/checkout@v4	﻿2026-12-09T08:02:21.5097048Z ##[group]Run actions/checkout@v4
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5097541Z with:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5097800Z   repository: Annwyn1703/e_coursera
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5100004Z   token: ***
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5100252Z   ssh-strict: true
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5100501Z   ssh-user: git
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5100750Z   persist-credentials: true
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5101024Z   clean: true
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5101290Z   sparse-checkout-cone-mode: true
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5101582Z   fetch-depth: 1
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5101825Z   fetch-tags: false
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5102074Z   show-progress: true
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5102330Z   lfs: false
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5102564Z   submodules: false
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5102826Z   set-safe-directory: true
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5103122Z   allow-unsafe-pr-checkout: false
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.5103499Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7582186Z Syncing repository: Annwyn1703/e_coursera
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7585384Z ##[group]Getting Git version info
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7586253Z Working directory is '/home/runner/work/e_coursera/e_coursera'
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7587701Z [command]/usr/bin/git version
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7601813Z git version 2.56.1
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7616761Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7630280Z Temporarily overriding HOME='/home/runner/work/_temp/add6bbef-5513-4f6a-a3d0-1df3e659f8a6' before making global git config changes
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7631769Z Adding repository directory to the temporary git global config as a safe directory
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7634855Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/e_coursera/e_coursera
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7701853Z Deleting the contents of '/home/runner/work/e_coursera/e_coursera'
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7705153Z ##[group]Initializing the repository
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.7709477Z [command]/usr/bin/git init /home/runner/work/e_coursera/e_coursera
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8496259Z hint: Using 'master' as the name for the initial branch. This default branch name
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8499026Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8500830Z hint: to use in all of your new repositories, which will suppress this warning,
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8501732Z hint: call:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8502291Z hint:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8502947Z hint: 	git config --global init.defaultBranch <name>
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8503659Z hint:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8504361Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8505368Z hint: 'development'. The just-created branch can be renamed via this command:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8506222Z hint:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8506756Z hint: 	git branch -m <name>
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8507235Z hint:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8507962Z hint: Disable this message with "git config set advice.defaultBranchName false"
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8509422Z Initialized empty Git repository in /home/runner/work/e_coursera/e_coursera/.git/
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8511696Z [command]/usr/bin/git remote add origin https://github.com/Annwyn1703/e_coursera
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8513773Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8514616Z ##[group]Disabling automatic garbage collection
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8515348Z [command]/usr/bin/git config --local gc.auto 0
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8516942Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8517696Z ##[group]Setting up auth
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8518541Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8521781Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8524430Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8549809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8819470Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.8854874Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.9101937Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.9141367Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.9142710Z ##[group]Fetching the repository
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:21.9151675Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1:refs/remotes/origin/main
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4637268Z From https://github.com/Annwyn1703/e_coursera
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4645910Z  * [new ref]         4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1 -> origin/main
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4649695Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4650873Z ##[group]Determining the checkout info
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4652184Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4653034Z [command]/usr/bin/git sparse-checkout disable
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4714348Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4748689Z ##[group]Checking out the ref
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.4753505Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.6097600Z Switched to a new branch 'main'
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.6101942Z branch 'main' set up to track 'origin/main'.
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.6169096Z ##[endgroup]
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.6172057Z [command]/usr/bin/git log -1 --format=%H
+sentiment	Run actions/checkout@v4	2026-12-09T08:02:23.6198717Z 4972f54aa88dc8e77f6757f9f8b7dedb781ee1f1
+sentiment	Run actions/setup-node@v4	﻿2026-12-09T08:02:23.6519873Z ##[group]Run actions/setup-node@v4
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6520713Z with:
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6521285Z   node-version: 20
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6521890Z   cache: npm
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6522599Z   cache-dependency-path: sentiment/package-lock.json
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6523510Z   always-auth: false
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6524164Z   check-latest: false
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6530248Z   token: ***
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.6530825Z ##[endgroup]
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.7599167Z Attempting to download 20...
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.7722455Z (node:2058) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:23.7725245Z (Use `node --trace-deprecation ...` to show where the warning was created)
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:24.6300888Z Acquiring 20.20.2 - x64 from https://github.com/actions/node-versions/releases/download/20.20.2-23521894959/node-20.20.2-linux-x64.tar.gz
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:25.1038367Z Extracting ...
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:25.1142754Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/4da175c7-9174-429f-87c8-43e365a168ca -f /home/runner/work/_temp/dc3f29c3-8628-408b-89dc-77d811067fe5
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:25.6455606Z Adding to the cache ...
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.0047585Z ##[group]Environment details
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.2139202Z node: v20.20.2
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.2139955Z npm: 10.8.2
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.2140472Z yarn: 1.22.22
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.2141074Z ##[endgroup]
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.2155084Z [command]/opt/hostedtoolcache/node/20.20.2/x64/bin/npm config get cache
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.2969276Z /home/runner/.npm
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.4347279Z Cache hit for: node-cache-Linux-x64-npm-1694bbba598b52513b65ee2eb3f3591f39ab1a3f35f49a8f983fbecd8d5e4616
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:30.4435999Z (node:2058) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:31.1392148Z Received 16949265 of 16949265 (100.0%), 29.7 MBs/sec
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:31.1392734Z Cache Size: ~16 MB (16949265 B)
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:31.1558578Z [command]/usr/bin/tar -xf /home/runner/work/_temp/1d0fcc71-8127-486d-8dfa-de424716920b/cache.tzst -P -C /home/runner/work/e_coursera/e_coursera --use-compress-program unzstd
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:31.2029394Z Cache restored successfully
+sentiment	Run actions/setup-node@v4	2026-12-09T08:02:31.2049365Z Cache restored from key: node-cache-Linux-x64-npm-1694bbba598b52513b65ee2eb3f3591f39ab1a3f35f49a8f983fbecd8d5e4616
+sentiment	Run npm ci	﻿2026-12-09T08:02:31.2238474Z ##[group]Run npm ci
+sentiment	Run npm ci	2026-12-09T08:02:31.2238703Z [36;1mnpm ci[0m
+sentiment	Run npm ci	2026-12-09T08:02:31.2270453Z shell: /usr/bin/bash -e {0}
+sentiment	Run npm ci	2026-12-09T08:02:31.2270638Z ##[endgroup]
+sentiment	Run npm ci	2026-12-09T08:02:32.6506654Z 
+sentiment	Run npm ci	2026-12-09T08:02:32.6528405Z added 155 packages, and audited 156 packages in 1s
+sentiment	Run npm ci	2026-12-09T08:02:32.6529018Z 
+sentiment	Run npm ci	2026-12-09T08:02:32.6529643Z 29 packages are looking for funding
+sentiment	Run npm ci	2026-12-09T08:02:32.6530089Z   run `npm fund` for details
+sentiment	Run npm ci	2026-12-09T08:02:32.6530499Z 
+sentiment	Run npm ci	2026-12-09T08:02:32.6530695Z found 0 vulnerabilities
+sentiment	Run npm test	﻿2026-12-09T08:02:32.6712539Z ##[group]Run npm test
+sentiment	Run npm test	2026-12-09T08:02:32.6712743Z [36;1mnpm test[0m
+sentiment	Run npm test	2026-12-09T08:02:32.6742116Z shell: /usr/bin/bash -e {0}
+sentiment	Run npm test	2026-12-09T08:02:32.6742295Z ##[endgroup]
+sentiment	Run npm test	2026-12-09T08:02:32.7612133Z 
+sentiment	Run npm test	2026-12-09T08:02:32.7613230Z > secondchance-sentiment@1.0.0 test
+sentiment	Run npm test	2026-12-09T08:02:32.7613914Z > node --test
+sentiment	Run npm test	2026-12-09T08:02:32.7614225Z 
+sentiment	Run npm test	2026-12-09T08:02:32.7929443Z TAP version 13
+sentiment	Run npm test	2026-12-09T08:02:33.2272237Z # Subtest: returns sentiment for a sentence and rejects missing input
+sentiment	Run npm test	2026-12-09T08:02:33.2273302Z ok 1 - returns sentiment for a sentence and rejects missing input
+sentiment	Run npm test	2026-12-09T08:02:33.2273876Z   ---
+sentiment	Run npm test	2026-12-09T08:02:33.2274270Z   duration_ms: 45.965014
+sentiment	Run npm test	2026-12-09T08:02:33.2274661Z   ...
+sentiment	Run npm test	2026-12-09T08:02:33.2361917Z # [08:02:33.212] [32mINFO[39m (2142): [36mSentiment analysis result: 1[39m
+sentiment	Run npm test	2026-12-09T08:02:33.3189573Z 1..1
+sentiment	Run npm test	2026-12-09T08:02:33.3190270Z # tests 1
+sentiment	Run npm test	2026-12-09T08:02:33.3190471Z # suites 0
+sentiment	Run npm test	2026-12-09T08:02:33.3190678Z # pass 1
+sentiment	Run npm test	2026-12-09T08:02:33.3190863Z # fail 0
+sentiment	Run npm test	2026-12-09T08:02:33.3191167Z # cancelled 0
+sentiment	Run npm test	2026-12-09T08:02:33.3191374Z # skipped 0
+sentiment	Run npm test	2026-12-09T08:02:33.3191566Z # todo 0
+sentiment	Run npm test	2026-12-09T08:02:33.3191787Z # duration_ms 533.123249
+sentiment	Post Run actions/setup-node@v4	﻿2026-12-09T08:02:33.3347602Z Post job cleanup.
+sentiment	Post Run actions/setup-node@v4	2026-12-09T08:02:33.4317460Z (node:2154) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+sentiment	Post Run actions/setup-node@v4	2026-12-09T08:02:33.4319835Z (Use `node --trace-deprecation ...` to show where the warning was created)
+sentiment	Post Run actions/setup-node@v4	2026-12-09T08:02:33.4323570Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-1694bbba598b52513b65ee2eb3f3591f39ab1a3f35f49a8f983fbecd8d5e4616, not saving cache.
+sentiment	Post Run actions/checkout@v4	﻿2026-12-09T08:02:33.4455920Z Post job cleanup.
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5151067Z [command]/usr/bin/git version
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5189203Z git version 2.56.1
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5220442Z Temporarily overriding HOME='/home/runner/work/_temp/8dfdded7-9e20-4f60-9267-f0e180d2ac89' before making global git config changes
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5223417Z Adding repository directory to the temporary git global config as a safe directory
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5225340Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/e_coursera/e_coursera
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5269733Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5308250Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5568838Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5594024Z http.https://github.com/.extraheader
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5609363Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5646618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5895240Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sentiment	Post Run actions/checkout@v4	2026-12-09T08:02:33.5933296Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sentiment	Complete job	﻿2026-12-09T08:02:33.6359696Z Cleaning up orphan processes
+sentiment	Complete job	2026-12-09T08:02:33.6641621Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

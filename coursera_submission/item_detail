@@ -1,0 +1,3 @@
+$ curl -sS -w '\nHTTP_STATUS=%{http_code}' http://127.0.0.1:8080/api/secondchance/items/875
+{"_id":"6b18f80c0406a21a9bfa3363","id":"875","name":"Lamp","category":"Kitchen","condition":"New","posted_by":"26872","zipcode":"94805","date_added":1693267200,"age_days":400,"age_years":1.1,"description":"A charming lamp that's been lighting up my reading nook...","image":"/images/lamp.jpeg","comments":[{"author":"Olivia Parker","comment":"Wow, this looks great! I'm interested."},{"author":"David Thompson","comment":"I'll take it if it's still up for grabs."},{"author":"Emily Rodriguez","comment":"This is exactly what I've been looking for. Count me in!"},{"author":"Daniel Evans","comment":"Seems like a good deal. Let's discuss further."}]}
+HTTP_STATUS=200

@@ -1,30 +1,25 @@
-# SecondChance completion report
+# SecondChance current-rubric completion report
 
-## Result
+## Completed
 
-The application runs locally with Docker Compose at `http://127.0.0.1:8080`. Backend item/search/auth/upload/delete APIs, sentiment analysis, frontend pages, and local CI checks are implemented and verified. No Coursera submission was made.
+- Created ten real GitHub Issues from `USER_STORIES.md` and applied the requested labels. Captured the actual Issues page in `github-issues.png`.
+- Preserved the actual 16-record MongoDB import output in `inserted_items`.
+- Aligned `secondChance-backend/models/db.js` to `await client.connect()` without changing the connection lifecycle; rebuilt the Docker app and passed backend tests.
+- Executed real cURL requests against the Compose app for list, register, login, item detail, and search. Responses are saved in `mainpage`, `register`, `login`, `item_detail`, and `search_item`; credentials and auth tokens are redacted. The disposable account was removed.
+- Retrieved successful GitHub Actions run 48257150612 logs for all three jobs into `CICD`.
+- Replaced the old 18-item answer sheet with exactly 16 numbered answers in `FINAL_SUBMISSION.md`.
 
-## Work completed
+## Blocker
 
-- Restored the IBM Skills Network SecondChance starter into this previously app-empty checkout and completed backend, sentiment, and frontend flows.
-- Added MongoDB connection/import, Docker Compose and app Dockerfiles, and a GitHub Actions workflow.
-- Added backend and sentiment tests and repaired local frontend integration.
-- Imported all 16 documents supplied by the starter dataset. The rubric asks for 36; no additional records were invented.
-- Captured actual local browser evidence and Mongo import terminal output under `screenshots/`.
+The app runs locally through Docker Compose at `http://127.0.0.1:8080`, but no cloud deployment credential or public deployment URL is configured. `ibmcloud` is unavailable, and the available Kubernetes context is local `kind-kind`; it is not a public hosting target. Therefore `deployed_landingpage.png` was not created and no live deployment is claimed.
 
-## Verification performed
+## Verification
 
-- Backend `npm test`: passed.
-- Sentiment `npm test`: passed.
-- Frontend `npm run build`: passed.
-- Docker Compose build and local MongoDB/API/browser smoke test: passed. Smoke covered list/detail, category search, register/login/profile update, upload/delete, sentiment, and landing/main page.
-- Production dependency install in backend and sentiment Docker images reported zero vulnerabilities. Frontend `npm audit` still reports 61 findings, including one critical issue in its legacy Create React App dependency tree.
+- GitHub repository visibility: public; default branch: `main`.
+- Ten Issues are open with the expected labels; screenshot shows the actual Issues page.
+- Mongo import evidence states: `Import complete. Inserted 16 of 16 seed documents; collection count: 16.`
+- Live cURL statuses: list 200, registration 201, login 200, item detail 200, category search 200.
+- CI run [48257150612](https://github.com/Annwyn1703/e_coursera/actions/runs/48257150612) concluded successfully; all frontend, backend, and sentiment jobs succeeded.
+- Existing browser captures for local main, register, signed-in, details, search, and landing pages remain under `screenshots/`.
 
-## Remaining blockers
-
-1. **CI evidence:** pushed commit `d3fd6a2` with `.github/workflows/ci.yml` to `main`. The connected GitHub API returns 404 for private Actions runs, so the run result could not be verified.
-2. **Public deployment:** no hosting credentials or deployment URL are available. Current screenshot is local, and the remote repository remains private.
-3. **Grading item count:** starter dataset contains 16 records, not 36. The expected source records are needed to complete this honestly.
-4. **GitHub story issues and labels:** ten story drafts and issue template are present locally; remote Issues/labels require restored GitHub access.
-
-See [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for per-criterion status and [SUBMISSION_LINKS.md](SUBMISSION_LINKS.md) for code links. Screenshots are authentic local captures and are not represented as deployed evidence.
+The repository and all implementation links are in `FINAL_SUBMISSION.md` and `SUBMISSION_LINKS.md`. No Coursera submission was made.
