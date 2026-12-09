@@ -22,7 +22,7 @@ The application runs locally with Docker Compose at `http://127.0.0.1:8080`. Bac
 
 ## Remaining blockers
 
-1. **GitHub push and CI evidence:** configured `.github/workflows/ci.yml`; GitHub CLI reports invalid saved tokens, so no push or Actions run can be verified.
+1. **CI evidence:** pushed commit `d3fd6a2` with `.github/workflows/ci.yml` to `main`. The connected GitHub API returns 404 for private Actions runs, so the run result could not be verified.
 2. **Public deployment:** no hosting credentials or deployment URL are available. Current screenshot is local, and the remote repository remains private.
 3. **Grading item count:** starter dataset contains 16 records, not 36. The expected source records are needed to complete this honestly.
 4. **GitHub story issues and labels:** ten story drafts and issue template are present locally; remote Issues/labels require restored GitHub access.

@@ -21,7 +21,7 @@ Status is COMPLETE only when implementation and the requested verification evide
 | 15 | Logged-in page showing username | `secondChance-frontend/src/context/AppContext.js` and auth pages | Actual local browser capture: [logged-in-username.png](screenshots/logged-in-username.png) | COMPLETE | — |
 | 16 | Item details page | `secondChance-frontend/src/` | Actual local browser capture: [item-details.png](screenshots/item-details.png) | COMPLETE | — |
 | 17 | Search results with matching items | Frontend search page and `secondChance-backend/routes/searchRoutes.js` | Actual local browser capture: [search-results.png](screenshots/search-results.png); category API check passed | COMPLETE | — |
-| 18 | Successful CI/CD workflow run | `.github/workflows/ci.yml` | Workflow configured; no Actions run evidence because GitHub authentication is invalid and push cannot be authorized | BLOCKED | Restore GitHub write access, push workflow, then capture a real passing run |
+| 18 | Successful CI/CD workflow run | `.github/workflows/ci.yml` | Workflow was pushed to `main` at commit `d3fd6a2`; the connected GitHub API returns 404 for private Actions runs, so no run result was verifiable | BLOCKED | Check the Actions tab with repository access and capture the actual run result |
 
 ## Verification summary
 
@@ -29,5 +29,5 @@ Status is COMPLETE only when implementation and the requested verification evide
 - `npm run build` passed for the frontend.
 - Docker Compose built and ran MongoDB, backend, sentiment, and frontend; browser and API smoke checks passed at `http://127.0.0.1:8080`.
 - The full live smoke result and successful Mongo import output are recorded in this package.
-- No public deployment or successful GitHub Actions run is claimed.
+- No public deployment or successful GitHub Actions run is claimed. The push succeeded, but Actions run details were inaccessible through the connected GitHub API.
 - The legacy Create React App dependency tree still reports 61 npm audit findings including one critical issue; `npm audit fix --force` would replace its build tool with an incompatible version.

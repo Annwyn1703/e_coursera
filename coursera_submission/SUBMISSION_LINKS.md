@@ -1,6 +1,6 @@
 # Coursera submission links
 
-Repository: [Annwyn1703/e_coursera](https://github.com/Annwyn1703/e_coursera) (private at last check). File links below use the intended `main` paths; push is pending because stored GitHub CLI credentials are invalid.
+Repository: [Annwyn1703/e_coursera](https://github.com/Annwyn1703/e_coursera) (private at last check). File links below point to the pushed `main` branch at commit `d3fd6a2`.
 
 | Task | GitHub link | Status |
 |---|---|---|
@@ -15,4 +15,4 @@ Repository: [Annwyn1703/e_coursera](https://github.com/Annwyn1703/e_coursera) (p
 | 10 | [Item delete endpoint](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) | Upload/delete smoke check passed |
 | 11 | [Item upload endpoint](https://github.com/Annwyn1703/e_coursera/blob/main/secondChance-backend/routes/secondChanceItemsRoutes.js) | Multipart upload smoke check passed |
 
-Evidence files are in [`screenshots/`](screenshots/). They are actual local execution captures; none represents a public deployment or GitHub Actions run. Task 2 imported the 16 records present in the available seed file, while the rubric asks for 36; see [import output](screenshots/mongodb-import.txt).
+Evidence files are in [`screenshots/`](screenshots/). They are actual local execution captures; none represents a public deployment or GitHub Actions run. The workflow was pushed, but the connected GitHub API returns 404 for this private repository's Actions runs. Task 2 imported the 16 records present in the available seed file, while the rubric asks for 36; see [import output](screenshots/mongodb-import.txt).
