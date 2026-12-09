@@ -46,4 +46,4 @@ Verified rubric support: **4/15 points (26.7%)**, based only on Q1, Q3, and Q8. 
 - Kubernetes/OpenShift: provide an authorized live Skills Network/OpenShift cluster or working kubeconfig. Current kind-kind endpoint is down; oc is absent. HPA/autoscaling, deployment update, rollout history, and rollback remain unexecuted.
 - No initial replica count, maximum observed replicas, rollout revisions, rollback result, registry image references, or registry digests are claimed.
 - Source change for build compatibility: upstream v1 imports github.com/xyproto/simpleredis; updated the import to the maintained /v2 module path after the first real build exposed the missing legacy package path. No app routes or behavior were changed.
-- Commit SHA: to be filled after the existing repository commit/push.
+- Guestbook implementation commit: a465fd2 (main). The verification report update is committed separately in the following commit.
