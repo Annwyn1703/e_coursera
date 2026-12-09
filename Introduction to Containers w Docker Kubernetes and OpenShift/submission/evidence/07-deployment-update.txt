@@ -1,0 +1,19 @@
+$ kubectl config current-context
+kind-kind
+
+$ kubectl get nodes -o wide
+E1209 22:33:05.230990  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:33:05.231128  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:33:05.232304  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:33:05.232371  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:33:05.233603  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
+EXIT_STATUS=1
+
+$ python3 YAML syntax check (PyYAML 6.0.2)
+guestbook/deployment.yml: valid YAML; apps/v1 Deployment/guestbook
+guestbook/service.yml: valid YAML; v1 Service/guestbook
+guestbook/hpa.yml: valid YAML; autoscaling/v2 HorizontalPodAutoscaler/guestbook-hpa
+
+$ kubectl apply -f deployment.yml
+NOT EXECUTED: cluster context kind-kind has an unavailable API endpoint and is not a verified course cluster; no workload was applied.

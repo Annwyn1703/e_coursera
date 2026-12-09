@@ -1,0 +1,15 @@
+
+$ kubectl config current-context
+kind-kind
+EXIT_STATUS=0
+
+$ kubectl get rs -o wide
+E1209 22:32:21.299672  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.299798  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.301072  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.301283  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.302715  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
+EXIT_STATUS=1
+
+Rollback command was not run: kind-kind API is unavailable and is not the authorized course cluster.

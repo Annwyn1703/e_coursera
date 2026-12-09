@@ -1,0 +1,11 @@
+$ kubectl config current-context
+kind-kind
+
+$ kubectl get hpa -o wide
+E1209 22:32:21.038362  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.039541  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.041261  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.041469  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.042755  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
+EXIT_STATUS=1

@@ -1,0 +1,16 @@
+
+$ kubectl rollout history deployment/guestbook
+E1209 22:32:21.215007  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.215293  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.216606  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.216686  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
+EXIT_STATUS=1
+
+$ kubectl rollout history deployment/guestbook --revision=1
+E1209 22:32:21.244756  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.245093  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.246359  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+E1209 22:32:21.246452  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
+EXIT_STATUS=1

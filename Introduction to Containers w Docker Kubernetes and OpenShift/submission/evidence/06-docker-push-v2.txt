@@ -1,0 +1,81 @@
+# Local Docker v2 build evidence (not an IBM registry push)
+
+$ docker build -t guestbook:v2 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2B done
+#1 DONE 0.0s
+ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory
+
+$ docker build -t guestbook:v2 . (working directory: guestbook/)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 488B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.18-alpine
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/ubuntu:22.04
+#3 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/golang:1.18-alpine
+#2 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 61B done
+#4 DONE 0.0s
+
+#5 [builder 1/4] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be89c901aec90453fd0f1c5a45691f6cb1528807
+#5 DONE 0.0s
+
+#6 [stage-1 1/7] FROM docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 1.22kB done
+#7 DONE 0.0s
+
+#8 [builder 4/4] RUN go mod init guestbook && go mod tidy && CGO_ENABLED=0 go build -o /guestbook main.go
+#8 CACHED
+
+#9 [stage-1 2/7] WORKDIR /app
+#9 CACHED
+
+#10 [builder 3/4] COPY main.go .
+#10 CACHED
+
+#11 [builder 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 3/7] COPY --from=builder /guestbook /app/guestbook
+#12 CACHED
+
+#13 [stage-1 4/7] COPY public/index.html /app/public/index.html
+#13 DONE 0.0s
+
+#14 [stage-1 5/7] COPY public/script.js /app/public/script.js
+#14 DONE 0.0s
+
+#15 [stage-1 6/7] COPY public/style.css /app/public/style.css
+#15 DONE 0.0s
+
+#16 [stage-1 7/7] COPY public/jquery.min.js /app/public/jquery.min.js
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 writing image sha256:c27e048102d6aaf59b7a8a3c5bb615c044ff7536b2c096bfd6c28631e41524bb done
+#17 naming to docker.io/library/guestbook:v2 done
+#17 DONE 0.0s
+
+$ docker image inspect guestbook:v2 --format "ID={{.Id}} RepoDigests={{json .RepoDigests}}"
+ID=sha256:c27e048102d6aaf59b7a8a3c5bb615c044ff7536b2c096bfd6c28631e41524bb RepoDigests=[]
+
+$ ibmcloud cr images
+/bin/bash: line 24: ibmcloud: command not found
+EXIT_STATUS=127
+
+BLOCKED: No IBM Cloud CLI/account/authorized namespace was available; no docker push was attempted and no registry digest exists.

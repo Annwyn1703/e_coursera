@@ -1,0 +1,29 @@
+$ docker run -d --name guestbook-course-v2 -p 127.0.0.1:13000:3000 guestbook:v2
+b8a9a6834431928e483b7ab94cbfcca7e7e9cc3305cd02a8209a5135d0fc1adf
+
+$ docker ps --filter name=guestbook-course-v2
+NAMES                 STATUS                  PORTS
+guestbook-course-v2   Up Less than a second   127.0.0.1:13000->3000/tcp
+
+$ curl -sS http://127.0.0.1:13000/ | grep -E "<title>|<h1>"
+    <title>Guestbook - v2</title>
+      <h1>Guestbook - v2</h1>
+
+$ curl -sS -i http://127.0.0.1:13000/rpush/guestbook/v2-entry
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 15:36:53 GMT
+Content-Length: 14
+Content-Type: text/plain; charset=utf-8
+
+[
+"v2-entry"
+]
+$ curl -sS -i http://127.0.0.1:13000/lrange/guestbook
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 15:36:53 GMT
+Content-Length: 14
+Content-Type: text/plain; charset=utf-8
+
+[
+"v2-entry"
+]

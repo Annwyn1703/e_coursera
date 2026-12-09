@@ -1,0 +1,112 @@
+# Local Docker v1 build evidence (not an IBM registry push)
+
+$ docker build -t guestbook:v1 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 488B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.18-alpine
+#2 DONE 1.6s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:22.04
+#3 DONE 1.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 61B done
+#4 DONE 0.0s
+
+#5 [builder 1/4] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be89c901aec90453fd0f1c5a45691f6cb1528807
+#5 DONE 0.0s
+
+#6 [stage-1 1/7] FROM docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+#6 DONE 0.0s
+
+#7 [stage-1 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 5.08kB done
+#8 DONE 0.0s
+
+#9 [builder 2/4] WORKDIR /app
+#9 CACHED
+
+#10 [builder 3/4] COPY main.go .
+#10 DONE 0.0s
+
+#11 [builder 4/4] RUN go mod init guestbook && go mod tidy && CGO_ENABLED=0 go build -o /guestbook main.go
+#11 0.157 go: creating new go.mod: module guestbook
+#11 0.157 go: to add module requirements and sums:
+#11 0.157 	go mod tidy
+#11 0.179 go: finding module for package github.com/codegangsta/negroni
+#11 0.179 go: finding module for package github.com/gorilla/mux
+#11 0.179 go: finding module for package github.com/xyproto/simpleredis/v2
+#11 1.494 go: downloading github.com/codegangsta/negroni v1.0.0
+#11 2.003 go: downloading github.com/gorilla/mux v1.8.1
+#11 2.581 go: downloading github.com/xyproto/simpleredis v2.9.0+incompatible
+#11 2.581 go: downloading github.com/xyproto/simpleredis/v2 v2.9.0
+#11 2.737 go: found github.com/codegangsta/negroni in github.com/codegangsta/negroni v1.0.0
+#11 2.737 go: found github.com/gorilla/mux in github.com/gorilla/mux v1.8.1
+#11 2.737 go: found github.com/xyproto/simpleredis/v2 in github.com/xyproto/simpleredis/v2 v2.9.0
+#11 2.740 go: downloading github.com/gomodule/redigo v1.9.3
+#11 2.740 go: downloading github.com/xyproto/pinterface/v2 v2.1.2
+#11 3.745 go: downloading github.com/stretchr/testify v1.8.4
+#11 4.613 go: downloading github.com/davecgh/go-spew v1.1.1
+#11 4.613 go: downloading github.com/pmezard/go-difflib v1.0.0
+#11 4.613 go: downloading gopkg.in/yaml.v3 v3.0.1
+#11 DONE 7.7s
+
+#12 [stage-1 3/7] COPY --from=builder /guestbook /app/guestbook
+#12 DONE 0.0s
+
+#13 [stage-1 4/7] COPY public/index.html /app/public/index.html
+#13 DONE 0.0s
+
+#14 [stage-1 5/7] COPY public/script.js /app/public/script.js
+#14 DONE 0.0s
+
+#15 [stage-1 6/7] COPY public/style.css /app/public/style.css
+#15 DONE 0.0s
+
+#16 [stage-1 7/7] COPY public/jquery.min.js /app/public/jquery.min.js
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 writing image sha256:f9996bac0eae31cd8f7901f5d58e458a33dc3ba84aea12d4b93267bb6bcaaf0c done
+#17 naming to docker.io/library/guestbook:v1 done
+#17 DONE 0.0s
+
+$ docker image ls guestbook
+REPOSITORY   TAG       IMAGE ID       CREATED              SIZE
+guestbook    v2        c27e048102d6   47 seconds ago       87.5MB
+guestbook    v1        f9996bac0eae   About a minute ago   87.5MB
+
+$ docker image inspect guestbook:v1 --format "ID={{.Id}} RepoDigests={{json .RepoDigests}}"
+ID=sha256:f9996bac0eae31cd8f7901f5d58e458a33dc3ba84aea12d4b93267bb6bcaaf0c RepoDigests=[]
+
+# IBM Cloud registry checks
+
+$ ibmcloud version
+bash: line 1: ibmcloud: command not found
+EXIT_STATUS=127
+
+$ ibmcloud target
+bash: line 1: ibmcloud: command not found
+EXIT_STATUS=127
+
+$ ibmcloud cr region
+bash: line 1: ibmcloud: command not found
+EXIT_STATUS=127
+
+$ ibmcloud cr namespace-list
+bash: line 1: ibmcloud: command not found
+EXIT_STATUS=127
+
+$ ibmcloud cr images
+bash: line 1: ibmcloud: command not found
+EXIT_STATUS=127
+
+BLOCKED: No IBM Cloud CLI/account/authorized namespace was available; no registry push was attempted.
