@@ -1,10 +1,11 @@
-# Guestbook Application — Coursera Final Submission
+# Guestbook Application — Final Submission
 
 Course: Introduction to Containers w/ Docker, Kubernetes & OpenShift
+Repository: https://github.com/Annwyn1703/e_coursera
 
-## Question 1 — Updated Dockerfile
+## 1. Updated Dockerfile — PASS (1/1)
 
-**Status: PASS.** Dockerfile source is complete and the local v1 image build succeeded.
+The multi-stage Dockerfile builds the Go app, copies its static files, and exposes port 3000. Local v1 and v2 builds succeeded; see `submission/evidence/docker-build-v1.txt` and `docker-build-v2.txt`.
 
 ```dockerfile
 FROM golang:1.18-alpine AS builder
@@ -24,128 +25,19 @@ EXPOSE 3000
 CMD ["./guestbook"]
 ```
 
-## Question 2 — IBM Cloud Container Registry v1
+## 2. Push v1 to IBM Cloud Container Registry — BLOCKED (0/1)
 
-**Status: BLOCKED.** Local v1 build succeeded, but IBM Cloud CLI/account/namespace are unavailable. The output below is genuine local build/image inspection and actual CLI errors; no registry push or registry digest is claimed.
+The IBM Cloud CLI is not installed in this environment. No registry push, image listing, or IBM registry digest is claimed. The course lab uses `us.icr.io`; the account-authorized namespace must be read from the authenticated lab account.
 
 ```text
-# Local Docker v1 build evidence (not an IBM registry push)
-
-$ docker build -t guestbook:v1 .
-#0 building with "default" instance using docker driver
-
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 488B done
-#1 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/library/golang:1.18-alpine
-#2 DONE 1.6s
-
-#3 [internal] load metadata for docker.io/library/ubuntu:22.04
-#3 DONE 1.6s
-
-#4 [internal] load .dockerignore
-#4 transferring context: 61B done
-#4 DONE 0.0s
-
-#5 [builder 1/4] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be89c901aec90453fd0f1c5a45691f6cb1528807
-#5 DONE 0.0s
-
-#6 [stage-1 1/7] FROM docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
-#6 DONE 0.0s
-
-#7 [stage-1 2/7] WORKDIR /app
-#7 CACHED
-
-#8 [internal] load build context
-#8 transferring context: 5.08kB done
-#8 DONE 0.0s
-
-#9 [builder 2/4] WORKDIR /app
-#9 CACHED
-
-#10 [builder 3/4] COPY main.go .
-#10 DONE 0.0s
-
-#11 [builder 4/4] RUN go mod init guestbook && go mod tidy && CGO_ENABLED=0 go build -o /guestbook main.go
-#11 0.157 go: creating new go.mod: module guestbook
-#11 0.157 go: to add module requirements and sums:
-#11 0.157 	go mod tidy
-#11 0.179 go: finding module for package github.com/codegangsta/negroni
-#11 0.179 go: finding module for package github.com/gorilla/mux
-#11 0.179 go: finding module for package github.com/xyproto/simpleredis/v2
-#11 1.494 go: downloading github.com/codegangsta/negroni v1.0.0
-#11 2.003 go: downloading github.com/gorilla/mux v1.8.1
-#11 2.581 go: downloading github.com/xyproto/simpleredis v2.9.0+incompatible
-#11 2.581 go: downloading github.com/xyproto/simpleredis/v2 v2.9.0
-#11 2.737 go: found github.com/codegangsta/negroni in github.com/codegangsta/negroni v1.0.0
-#11 2.737 go: found github.com/gorilla/mux in github.com/gorilla/mux v1.8.1
-#11 2.737 go: found github.com/xyproto/simpleredis/v2 in github.com/xyproto/simpleredis/v2 v2.9.0
-#11 2.740 go: downloading github.com/gomodule/redigo v1.9.3
-#11 2.740 go: downloading github.com/xyproto/pinterface/v2 v2.1.2
-#11 3.745 go: downloading github.com/stretchr/testify v1.8.4
-#11 4.613 go: downloading github.com/davecgh/go-spew v1.1.1
-#11 4.613 go: downloading github.com/pmezard/go-difflib v1.0.0
-#11 4.613 go: downloading gopkg.in/yaml.v3 v3.0.1
-#11 DONE 7.7s
-
-#12 [stage-1 3/7] COPY --from=builder /guestbook /app/guestbook
-#12 DONE 0.0s
-
-#13 [stage-1 4/7] COPY public/index.html /app/public/index.html
-#13 DONE 0.0s
-
-#14 [stage-1 5/7] COPY public/script.js /app/public/script.js
-#14 DONE 0.0s
-
-#15 [stage-1 6/7] COPY public/style.css /app/public/style.css
-#15 DONE 0.0s
-
-#16 [stage-1 7/7] COPY public/jquery.min.js /app/public/jquery.min.js
-#16 DONE 0.0s
-
-#17 exporting to image
-#17 exporting layers 0.0s done
-#17 writing image sha256:f9996bac0eae31cd8f7901f5d58e458a33dc3ba84aea12d4b93267bb6bcaaf0c done
-#17 naming to docker.io/library/guestbook:v1 done
-#17 DONE 0.0s
-
-$ docker image ls guestbook
-REPOSITORY   TAG       IMAGE ID       CREATED              SIZE
-guestbook    v2        c27e048102d6   47 seconds ago       87.5MB
-guestbook    v1        f9996bac0eae   About a minute ago   87.5MB
-
-$ docker image inspect guestbook:v1 --format "ID={{.Id}} RepoDigests={{json .RepoDigests}}"
-ID=sha256:f9996bac0eae31cd8f7901f5d58e458a33dc3ba84aea12d4b93267bb6bcaaf0c RepoDigests=[]
-
-# IBM Cloud registry checks
-
-$ ibmcloud version
-bash: line 1: ibmcloud: command not found
-EXIT_STATUS=127
-
-$ ibmcloud target
-bash: line 1: ibmcloud: command not found
-EXIT_STATUS=127
-
-$ ibmcloud cr region
-bash: line 1: ibmcloud: command not found
-EXIT_STATUS=127
-
-$ ibmcloud cr namespace-list
-bash: line 1: ibmcloud: command not found
-EXIT_STATUS=127
-
 $ ibmcloud cr images
-bash: line 1: ibmcloud: command not found
+/bin/bash: line 1: ibmcloud: command not found
 EXIT_STATUS=127
-
-BLOCKED: No IBM Cloud CLI/account/authorized namespace was available; no registry push was attempted.
 ```
 
-## Question 3 — Default index.html v1
+## 3. Default Guestbook v1 HTML — PASS (1/1)
 
-**Status: PASS.** The official v1 starter file is preserved. Its actual title is “Lavanya's Guestbook - v1” and its h1 is “Guestbook - v1”. Source branch commit: fbea197bddf7f41e37060116ed6e7fbbc2202214.
+This is the preserved upstream v1 page, with title `Lavanya's Guestbook - v1` and heading `Guestbook - v1`.
 
 ```html
 <!DOCTYPE html>
@@ -186,190 +78,55 @@ BLOCKED: No IBM Cloud CLI/account/authorized namespace was available; no registr
 </html>
 ```
 
-## Question 4 — Initial Horizontal Pod Autoscaler
+## 4. Deploy v1 and capture initial HPA — BLOCKED (0/1)
 
-**Status: BLOCKED.** The current kube context is kind-kind, and its API refuses connections. No HPA was created and no replica state is claimed.
+The old `kind-kind` kubeconfig points to a stopped API. Docker has no Kind cluster containers, and `kind get clusters` reports none. No v1 deployment or HPA was created; therefore there is no genuine initial replica count to report.
 
 ```text
+$ kind get clusters
+No kind clusters found.
+
 $ kubectl config current-context
 kind-kind
 
 $ kubectl get hpa -o wide
-E1209 22:32:21.038362  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.039541  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.041261  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.041469  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.042755  619489 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
 The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
 EXIT_STATUS=1
 ```
 
-## Question 5 — Horizontal Pod Autoscaling
+## 5. Generate traffic and verify autoscaling — BLOCKED (0/2)
 
-**Status: BLOCKED.** HPA, pod, deployment, metrics, and autoscaling evidence could not be retrieved from an unavailable cluster. No load generator or manual scale command was run.
+No authorized live Kubernetes cluster is available, so no traffic was generated against a deployment and no replica increase or CPU utilization is claimed. The Metrics API could not be queried.
 
 ```text
-
-$ kubectl get hpa -o wide
-E1209 22:32:21.070405  619501 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.070658  619501 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.071903  619501 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.072094  619501 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.073367  619501 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
-
-$ kubectl get deployment guestbook -o wide
-E1209 22:32:21.101627  619510 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.101936  619510 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.103182  619510 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.103359  619510 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.104649  619510 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
-
-$ kubectl get pods -o wide
-E1209 22:32:21.130705  619520 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.131090  619520 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.132954  619520 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.133367  619520 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.134435  619520 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
-
 $ kubectl top pods
 The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
 EXIT_STATUS=1
-
-$ kubectl describe hpa guestbook-hpa
-E1209 22:32:21.184274  619539 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.184644  619539 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.185789  619539 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.185875  619539 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.187086  619539 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
-
-No load generator was started because the authorized course cluster is unavailable.
 ```
 
-## Question 6 — Docker Push Updated Image v2
+## 6. Push v2 to IBM Cloud Container Registry — BLOCKED (0/2)
 
-**Status: BLOCKED.** The local v2 image build succeeded and its local image ID is shown below. IBM Cloud push was not attempted because no authenticated registry or namespace is available; RepoDigests=[] is not a registry digest.
+The local v2 Docker build exists, but there is no authenticated IBM registry session or authorized namespace. No push or registry digest is claimed.
 
 ```text
-# Local Docker v2 build evidence (not an IBM registry push)
-
-$ docker build -t guestbook:v2 .
-#0 building with "default" instance using docker driver
-
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 2B done
-#1 DONE 0.0s
-ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory
-
-$ docker build -t guestbook:v2 . (working directory: guestbook/)
-#0 building with "default" instance using docker driver
-
-#1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 488B done
-#1 DONE 0.0s
-
-#2 [internal] load metadata for docker.io/library/golang:1.18-alpine
-#2 ...
-
-#3 [internal] load metadata for docker.io/library/ubuntu:22.04
-#3 DONE 0.3s
-
-#2 [internal] load metadata for docker.io/library/golang:1.18-alpine
-#2 DONE 0.3s
-
-#4 [internal] load .dockerignore
-#4 transferring context: 61B done
-#4 DONE 0.0s
-
-#5 [builder 1/4] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be89c901aec90453fd0f1c5a45691f6cb1528807
-#5 DONE 0.0s
-
-#6 [stage-1 1/7] FROM docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
-#6 DONE 0.0s
-
-#7 [internal] load build context
-#7 transferring context: 1.22kB done
-#7 DONE 0.0s
-
-#8 [builder 4/4] RUN go mod init guestbook && go mod tidy && CGO_ENABLED=0 go build -o /guestbook main.go
-#8 CACHED
-
-#9 [stage-1 2/7] WORKDIR /app
-#9 CACHED
-
-#10 [builder 3/4] COPY main.go .
-#10 CACHED
-
-#11 [builder 2/4] WORKDIR /app
-#11 CACHED
-
-#12 [stage-1 3/7] COPY --from=builder /guestbook /app/guestbook
-#12 CACHED
-
-#13 [stage-1 4/7] COPY public/index.html /app/public/index.html
-#13 DONE 0.0s
-
-#14 [stage-1 5/7] COPY public/script.js /app/public/script.js
-#14 DONE 0.0s
-
-#15 [stage-1 6/7] COPY public/style.css /app/public/style.css
-#15 DONE 0.0s
-
-#16 [stage-1 7/7] COPY public/jquery.min.js /app/public/jquery.min.js
-#16 DONE 0.0s
-
-#17 exporting to image
-#17 exporting layers 0.0s done
-#17 writing image sha256:c27e048102d6aaf59b7a8a3c5bb615c044ff7536b2c096bfd6c28631e41524bb done
-#17 naming to docker.io/library/guestbook:v2 done
-#17 DONE 0.0s
-
-$ docker image inspect guestbook:v2 --format "ID={{.Id}} RepoDigests={{json .RepoDigests}}"
-ID=sha256:c27e048102d6aaf59b7a8a3c5bb615c044ff7536b2c096bfd6c28631e41524bb RepoDigests=[]
-
 $ ibmcloud cr images
-/bin/bash: line 24: ibmcloud: command not found
+/bin/bash: line 1: ibmcloud: command not found
 EXIT_STATUS=127
-
-BLOCKED: No IBM Cloud CLI/account/authorized namespace was available; no docker push was attempted and no registry digest exists.
 ```
 
-## Question 7 — Updated Kubernetes Deployment
+## 7. Update deployment to the v2 registry image — BLOCKED (0/1)
 
-**Status: BLOCKED.** YAML parses successfully, but the real Kubernetes API is unavailable. kubectl apply -f deployment.yml was not executed.
+`kubectl apply -f deployment.yml` was attempted from `guestbook/`. The API endpoint refused the request; deployment and rollout success are not claimed. The manifest remains on `guestbook:v2` because the authorized IBM registry image name is not yet known.
 
 ```text
-$ kubectl config current-context
-kind-kind
-
-$ kubectl get nodes -o wide
-E1209 22:33:05.230990  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:33:05.231128  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:33:05.232304  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:33:05.232371  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:33:05.233603  621034 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
-
-$ python3 YAML syntax check (PyYAML 6.0.2)
-guestbook/deployment.yml: valid YAML; apps/v1 Deployment/guestbook
-guestbook/service.yml: valid YAML; v1 Service/guestbook
-guestbook/hpa.yml: valid YAML; autoscaling/v2 HorizontalPodAutoscaler/guestbook-hpa
-
 $ kubectl apply -f deployment.yml
-NOT EXECUTED: cluster context kind-kind has an unavailable API endpoint and is not a verified course cluster; no workload was applied.
+error: error validating "deployment.yml": error validating data: failed to download openapi: Get "https://127.0.0.1:33607/openapi/v2?timeout=32s": dial tcp 127.0.0.1:33607: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
+EXIT_STATUS=1
 ```
 
-## Question 8 — Updated index.html v2
+## 8. Updated Guestbook v2 HTML — PASS (2/2)
 
-**Status: PASS.** The v2 source and local image both contain the required title and h1 “Guestbook - v2”; HTTP verification returned the exact tags.
+The updated local source and previously verified local v2 image both show title and heading `Guestbook - v2`; see `submission/evidence/docker-run-v2.txt` for the HTTP check.
 
 ```html
 <!DOCTYPE html>
@@ -410,47 +167,22 @@ NOT EXECUTED: cluster context kind-kind has an unavailable API endpoint and is n
 </html>
 ```
 
-## Question 9 — Rollout History with CPU Changes
+## 9. CPU changes and rollout history — BLOCKED (0/2)
 
-**Status: BLOCKED.** The official CPU settings are present in guestbook/deployment.yml (request 3m/40Mi; limit 30m/100Mi), but no live rollout history exists because the Kubernetes API is unreachable.
+The manifest contains the lab CPU request (3m), CPU limit (30m), and 1% HPA target, but no live Kubernetes revisions or change causes exist because the API is unavailable.
 
 ```text
-
 $ kubectl rollout history deployment/guestbook
-E1209 22:32:21.215007  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.215293  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.216606  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.216686  619550 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
-
-$ kubectl rollout history deployment/guestbook --revision=1
-E1209 22:32:21.244756  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.245093  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.246359  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.246452  619561 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
 The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
 EXIT_STATUS=1
 ```
 
-## Question 10 — ReplicaSets After Rollback
+## 10. Roll back and capture ReplicaSets — BLOCKED (0/2)
 
-**Status: BLOCKED.** No rollback was run against an unverified/unavailable cluster. The actual read-only ReplicaSet query and API error are shown below.
+No rollback was run because no cluster is available. There is no actual post-rollback ReplicaSet table to submit.
 
 ```text
-
-$ kubectl config current-context
-kind-kind
-EXIT_STATUS=0
-
-$ kubectl get rs -o wide
-E1209 22:32:21.299672  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.299798  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.301072  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.301283  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
-E1209 22:32:21.302715  619580 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:33607/api?timeout=32s\": dial tcp 127.0.0.1:33607: connect: connection refused"
+$ kubectl get rs
 The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
 EXIT_STATUS=1
-
-Rollback command was not run: kind-kind API is unavailable and is not the authorized course cluster.
-```
+```\n

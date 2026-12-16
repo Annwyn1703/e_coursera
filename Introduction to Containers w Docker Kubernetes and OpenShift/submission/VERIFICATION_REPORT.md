@@ -1,49 +1,65 @@
-# Verification Report — Guestbook
+# Verification Report — Guestbook Final Project
 
 - Repository: https://github.com/Annwyn1703/e_coursera
-- Course folder: Introduction to Containers w Docker Kubernetes and OpenShift/
-- Official source: https://github.com/ibm-developer-skills-network/guestbook/tree/ver1/v1/guestbook
-- Official starter branch commit: fbea197bddf7f41e37060116ed6e7fbbc2202214
-- Runtime: Go; application port: 3000.
-- Dockerfile builds with golang:1.18-alpine and ubuntu:22.04; Docker build v1 and v2 succeeded.
-- Local v1 image ID: sha256:f9996bac0eae31cd8f7901f5d58e458a33dc3ba84aea12d4b93267bb6bcaaf0c (not a registry digest).
-- Local v2 image ID: sha256:c27e048102d6aaf59b7a8a3c5bb615c044ff7536b2c096bfd6c28631e41524bb (not a registry digest).
-- Local runtime: v1/v2 containers started on 127.0.0.1:13000, returned HTTP 200 for HTML and list endpoints, then were stopped and removed.
-- HPA configuration follows the course lab: CPU request 3m, memory request 40Mi, CPU limit 30m, memory limit 100Mi, target 1%, min 1, max 3.
-- Environment: Docker server available; kubectl client v1.34.2; context kind-kind; API https://127.0.0.1:33607 refused connections. ibmcloud and oc are not installed.
-- Existing Docker workloads were inspected only; no unrelated container was modified.
-- No cloud credentials or registry secrets were available or committed.
+- Course folder: `Introduction to Containers w Docker Kubernetes and OpenShift/`
+- Verification date: 2026-12-16
+- Official v1 source: https://github.com/ibm-developer-skills-network/guestbook/tree/ver1/v1/guestbook
+- Application runtime: Go; port 3000.
+- Existing Docker builds for `guestbook:v1` and `guestbook:v2` succeeded and are recorded in `evidence/docker-build-v1.txt` and `docker-build-v2.txt`. The local images remain present. These are local Docker images, not IBM registry images or digests.
+- Existing local runtime logs verify HTTP 200 and v1/v2 page content in `evidence/docker-run-v1.txt` and `docker-run-v2.txt`.
+- HPA manifest follows the lab settings: CPU request 3m, CPU limit 30m, target 1%, minimum 1 replica, maximum 3. YAML syntax was previously checked with PyYAML.
+- Current Kubernetes context is `kind-kind`, configured at `https://127.0.0.1:33607`. The API refuses connections. Docker showed no Kind containers and `kind get clusters` returned `No kind clusters found.` The kubeconfig is stale because its cluster no longer exists.
+- A replacement local cluster was not created: the required public `kindest/node:v1.34.0` image pull stalled without layer progress and was stopped. No cloud or paid resources were created.
+- `kubectl top pods` could not connect to the API. Metrics API availability cannot be verified until an authorized cluster is available.
+- IBM Cloud CLI (`ibmcloud`) and OpenShift CLI (`oc`) are not installed. Authentication could not be checked because the IBM CLI is absent. The official lab uses registry host `us.icr.io`; the authorized namespace must be obtained from the logged-in Skills Network/IBM Cloud account.
+- No cloud credentials, API keys, namespaces, registry digests, replica counts, rollout revisions, or rollback results were invented or added.
+- The app's `/env` diagnostic route returns process environment variables. No IBM credentials were placed in the app or its environment.
 
-| Question | Requirement | Evidence | Status | Points |
-|---|---|---|---|---:|
-| 1 | Dockerfile COPY and EXPOSE | evidence/01-* / source | PASS | 1 |
-| 2 | IBM Registry v1 | evidence/02-* / source | BLOCKED | 1 |
-| 3 | Default HTML | evidence/03-* / source | PASS | 1 |
-| 4 | Initial HPA | evidence/04-* / source | BLOCKED | 1 |
-| 5 | Increased replicas | evidence/05-* / source | BLOCKED | 2 |
-| 6 | Docker push v2 | evidence/06-* / source | BLOCKED | 2 |
-| 7 | Updated deployment | evidence/07-* / source | BLOCKED | 1 |
-| 8 | Updated HTML v2 | evidence/08-* / source | PASS | 2 |
-| 9 | Rollout history | evidence/09-* / source | BLOCKED | 2 |
-| 10 | ReplicaSets after rollback | evidence/10-* / source | BLOCKED | 2 |
+| Question | Requirement | Status | Points |
+|---:|---|---|---:|
+| 1 | Dockerfile and local image build | PASS | 1 |
+| 2 | Push v1 to IBM registry and list image | BLOCKED | 1 |
+| 3 | Original v1 HTML | PASS | 1 |
+| 4 | Deploy v1 and capture initial HPA | BLOCKED | 1 |
+| 5 | Traffic, CPU utilization, autoscaled replicas | BLOCKED | 2 |
+| 6 | Push v2 and capture registry digest | BLOCKED | 2 |
+| 7 | Apply v2 registry image and verify rollout | BLOCKED | 1 |
+| 8 | Updated v2 HTML | PASS | 2 |
+| 9 | CPU-related changes and rollout revisions | BLOCKED | 2 |
+| 10 | Rollback completion and ReplicaSet table | BLOCKED | 2 |
 
-Verified rubric support: **4/15 points (26.7%)**, based only on Q1, Q3, and Q8. This is not a guaranteed Coursera score and is below the stated 70% passing threshold.
+Verified rubric support: **4/15 points (26.7%)**. Only Q1, Q3, and Q8 have supporting evidence; this is not a predicted Coursera score.
 
-## Test details
+## Current blocker checks
 
-- docker build -t guestbook:v1 .: PASS; Go dependency resolution and build completed.
-- v1 container: GET / 200 with original HTML, GET /hello 200, GET /rpush/course/hello 200, and GET /lrange/course 200 with the saved entry.
-- docker build -t guestbook:v2 .: PASS; local image created with the v2 source.
-- v2 container: HTML title and h1 both matched Guestbook - v2; /rpush/course/v2-entry and /lrange/course returned 200.
-- YAML parser check: deployment, service, and HPA files parse with PyYAML 6.0.2. This is syntax validation only, not API-server validation or deployment.
-- No automated test suite was supplied by the official v1 starter.
-- Build history: the first attempt exposed the upstream legacy simpleredis import path; it was updated to /v2 and the subsequent build passed. The first v2 build command was accidentally run one directory above the Dockerfile and failed; it was rerun in guestbook/ and passed. The evidence log retains the failed attempt and successful retry.
-- The upstream /env diagnostic route returns process environment variables. No secrets were configured; do not inject credentials into this app unless that diagnostic endpoint is removed or restricted.
+- `docker ps -a`: Docker daemon responds; no Kind cluster container is present.
+- `kind get clusters`: `No kind clusters found.`
+- `kubectl get nodes`, `kubectl get hpa -o wide`, `kubectl rollout history deployment/guestbook`, and `kubectl get rs`: API endpoint connection refused.
+- `kubectl top pods`: API endpoint connection refused; Metrics API state unknown.
+- `ibmcloud cr images`: `ibmcloud: command not found`; no IBM account/session was queried.
+- `kubectl apply -f deployment.yml`: attempted from `guestbook/`; client could not download the API schema because the Kubernetes API endpoint refused the connection. No deployment was applied.
 
-## Blockers and remaining work
+## Remaining actions requiring an authorized lab session
 
-- IBM Cloud Registry: install/authenticate ibmcloud, obtain the authorized registry region and namespace, then push guestbook:v1 and guestbook:v2 and capture actual digests.
-- Kubernetes/OpenShift: provide an authorized live Skills Network/OpenShift cluster or working kubeconfig. Current kind-kind endpoint is down; oc is absent. HPA/autoscaling, deployment update, rollout history, and rollback remain unexecuted.
-- No initial replica count, maximum observed replicas, rollout revisions, rollback result, registry image references, or registry digests are claimed.
-- Source change for build compatibility: upstream v1 imports github.com/xyproto/simpleredis; updated the import to the maintained /v2 module path after the first real build exposed the missing legacy package path. No app routes or behavior were changed.
-- Guestbook implementation commit: a465fd2 (main). The verification report update is committed separately in the following commit.
+This computer has no IBM Cloud CLI. On Linux, install it from IBM's official installer if you choose to use this machine; in the Skills Network lab, use the provided CLI and login flow. For an IBM federated ID, run:
+
+```sh
+curl -fsSL https://clis.cloud.ibm.com/install/linux | sh
+ibmcloud login --sso
+ibmcloud cr region
+ibmcloud cr namespace-list
+ibmcloud cr login
+```
+
+Enter the one-time passcode shown by `ibmcloud login --sso`. Use the exact namespace listed by `ibmcloud cr namespace-list`; the course lab commonly names it `sn-labs-$USERNAME`. The official lab build path uses `us.icr.io`; verify the allowed region/host for the active account before pushing.
+
+From `guestbook/`, after setting `MY_NAMESPACE` to the namespace returned above:
+
+```sh
+export MY_NAMESPACE='<namespace-from-ibmcloud-cr-namespace-list>'
+docker build -t us.icr.io/$MY_NAMESPACE/guestbook:v1 .
+docker push us.icr.io/$MY_NAMESPACE/guestbook:v1
+ibmcloud cr images
+```
+
+Repeat with tag `v2` after the v2 HTML source is present. Then use an active course Kubernetes/OpenShift context to apply the deployment and HPA, generate traffic, capture rollout history, and perform rollback. Do not submit local image IDs as registry digests. See [IBM Cloud CLI login](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli) and [IBM Container Registry setup](https://cloud.ibm.com/docs/Registry?topic=Registry-getting-started).\n
