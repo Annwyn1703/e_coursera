@@ -1,0 +1,18 @@
+{
+  "countries": [
+    {"id":"au-sydney","name":"Sydney","country":"Australia","description":"Harbour views, golden beaches and a lively food scene make Sydney an unforgettable coastal city.","image":"https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1000&q=80","alt":"Sydney Harbour and Opera House"},
+    {"id":"au-melbourne","name":"Melbourne","country":"Australia","description":"Explore Melbourne's laneways, creative neighborhoods and relaxed riverside atmosphere.","image":"https://images.unsplash.com/photo-1514395462725-fb4566210144?auto=format&fit=crop&w=1000&q=80","alt":"Melbourne city skyline at dusk"},
+    {"id":"jp-tokyo","name":"Tokyo","country":"Japan","description":"A captivating blend of tradition, design, food and bright city energy.","image":"https://images.unsplash.com/photo-1540959733332-eab4de?auto=format&fit=crop&w=1000&q=80","alt":"Tokyo cityscape"},
+    {"id":"jp-kyoto","name":"Kyoto","country":"Japan","description":"Quiet gardens, wooden lanes and historic shrines invite a slower exploration.","image":"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80","alt":"Traditional street in Kyoto"},
+    {"id":"br-rio","name":"Rio de Janeiro","country":"Brazil","description":"Mountain scenery, lively neighborhoods and expansive beaches define Rio.","image":"https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=80","alt":"Rio de Janeiro beneath Sugarloaf Mountain"},
+    {"id":"br-sao-paulo","name":"São Paulo","country":"Brazil","description":"A dynamic metropolis known for art, architecture and an extraordinary food culture.","image":"https://images.unsplash.com/photo-1543059080-f9b1272213d5?auto=format&fit=crop&w=1000&q=80","alt":"São Paulo skyline"}
+  ],
+  "temples": [
+    {"id":"temple-angkor","name":"Angkor Wat","country":"Cambodia","description":"Discover the monumental temple complex and intricate stone galleries of Angkor.","image":"https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1000&q=80","alt":"Ancient temple architecture in Cambodia"},
+    {"id":"temple-kyoto","name":"Kiyomizu-dera","country":"Japan","description":"A historic Kyoto temple celebrated for its wooden terrace and hillside setting.","image":"https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=1000&q=80","alt":"Japanese temple framed by autumn leaves"}
+  ],
+  "beaches": [
+    {"id":"beach-bora","name":"Bora Bora","country":"French Polynesia","description":"Turquoise lagoons and a dramatic volcanic backdrop create a serene island escape.","image":"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80","alt":"Clear tropical water beside a sandy beach"},
+    {"id":"beach-copa","name":"Copacabana Beach","country":"Brazil","description":"A celebrated urban shoreline with ocean views and the energy of Rio all around.","image":"https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80","alt":"Sunny beach with waves along the shore"}
+  ]
+}
