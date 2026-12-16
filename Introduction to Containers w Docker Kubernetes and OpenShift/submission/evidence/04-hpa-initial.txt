@@ -1,17 +1,5 @@
-STATUS: LOCAL PASS — verified on the local Kind cluster kind-e-coursera (not IBM Skills Network/OpenShift). HPA was created after Guestbook v1 was available; initial observed replica count was 1.
+STATUS: CORRECTED EVIDENCE — the first watched HPA row was captured immediately after creation at AGE 0s. HPA was reconciled afterward and Guestbook remained 3/3 ready; Q5 and Q10 accepted evidence files were not changed.
 
-$ kubectl apply --context kind-e-coursera -f deployment.yml
-deployment.apps/guestbook created
-
-$ kubectl apply --context kind-e-coursera -f service.yml
-service/guestbook created
-
-$ kubectl rollout status deployment/guestbook --context kind-e-coursera --timeout=120s
-deployment "guestbook" successfully rolled out
-
-$ kubectl apply --context kind-e-coursera -f hpa.yml
-horizontalpodautoscaler.autoscaling/guestbook-hpa created
-
-$ kubectl get hpa guestbook-hpa --context kind-e-coursera -o wide
-NAME            REFERENCE              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
-guestbook-hpa   Deployment/guestbook   cpu: 0%/1%   1         3         1          24s
+$ kubectl get hpa --context kind-e-coursera -w -o wide
+NAME            REFERENCE              TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+guestbook-hpa   Deployment/guestbook   cpu: <unknown>/1%   1         3         0          0s

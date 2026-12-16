@@ -1,17 +1,24 @@
-STATUS: LOCAL PASS — CPU resources changed from request 3m/limit 30m to request 5m/limit 50m. The rollout succeeded and history records the CPU change cause. This history is from local Kind.
+STATUS: CORRECTED EVIDENCE — actual specific-revision output captured from local Kind; awaiting Coursera regrade. Revision 3 exists and shows the v2 Pod Template with CPU limit 50m and request 5m.
 
-$ kubectl annotate deployment/guestbook kubernetes.io/change-cause='Set guestbook CPU request to 5m and limit to 50m for the CPU rollout exercise' --overwrite --context kind-e-coursera
-deployment.apps/guestbook annotated
-
-$ kubectl apply -f deployment.yml
-deployment.apps/guestbook configured
-
-$ kubectl rollout status deployment/guestbook --context kind-e-coursera --timeout=120s
-deployment "guestbook" successfully rolled out
-
-$ kubectl rollout history deployment/guestbook --context kind-e-coursera
-deployment.apps/guestbook
-REVISION  CHANGE-CAUSE
-1         <none>
-2         Update Guestbook to local image guestbook:v2 for Q7; IBM registry image unavailable
-3         Set guestbook CPU request to 5m and limit to 50m for the CPU rollout exercise
+$ kubectl rollout history deployment/guestbook --revision=3
+deployment.apps/guestbook with revision #3
+Pod Template:
+  Labels:	app=guestbook
+	pod-template-hash=747f5df546
+  Annotations:	kubernetes.io/change-cause: Set guestbook CPU request to 5m and limit to 50m for Q9 CPU rollout
+  Containers:
+   guestbook:
+    Image:	guestbook:v2
+    Port:	3000/TCP (http)
+    Host Port:	0/TCP (http)
+    Limits:
+      cpu:	50m
+      memory:	100Mi
+    Requests:
+      cpu:	5m
+      memory:	40Mi
+    Environment:	<none>
+    Mounts:	<none>
+  Volumes:	<none>
+  Node-Selectors:	<none>
+  Tolerations:	<none>

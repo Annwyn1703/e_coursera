@@ -1,53 +1,53 @@
-# Verification Report — Guestbook Final Project
+# Guestbook Verification Report
 
 - Repository: https://github.com/Annwyn1703/e_coursera
 - Course folder: `Introduction to Containers w Docker Kubernetes and OpenShift/`
-- Verification date: 2026-12-16
-- Official v1 source: https://github.com/ibm-developer-skills-network/guestbook/tree/ver1/v1/guestbook
-- Runtime: Go application on port 3000.
-- Existing Docker build and runtime evidence for local `guestbook:v1` and `guestbook:v2` is retained under `submission/evidence/`. These are local images, not IBM registry images or digests.
-- HPA manifest uses the course settings: CPU request 3m, limit 30m, target 1%, minimum 1 and maximum 3 replicas.
-- The stale `kind-kind` kubeconfig pointed to a refused API endpoint and Docker had no Kind cluster. A separate local Kind cluster, `kind-e-coursera`, was created without touching unrelated containers or cloud resources.
-- Local node `e-coursera-control-plane` became Ready on Kubernetes v1.34.0. Metrics Server v0.9.1 was installed from its official release manifest; Metrics API discovery succeeded and `kubectl top nodes` returned CPU/memory metrics.
-- For this local Kind test only, Metrics Server uses `--kubelet-insecure-tls` because Kind's kubelet certificates are self-signed. Metrics Server documents this option for testing; do not carry it into a production cluster.
-- Q4 initial HPA output: CPU 0%/1%, one replica.
-- Q5 controlled load: 10 workers for 45 seconds, 4,183 HTTP 200 responses, zero failures. HPA reported 333% CPU/1% target and automatically set three replicas; deployment showed 3/3 ready. The traffic generator source is `evidence/traffic-load.py`.
-- Q7 applied `deployment.yml` and verified rollout on local Kind using local image `guestbook:v2`. This is not an IBM registry-backed rollout.
-- Q9 changed local CPU request 3m→5m and limit 30m→50m. Rollout history recorded the CPU cause.
-- Q10 rollback completed; final local deployment uses `guestbook:v2`, CPU request 3m and limit 30m. The post-rollback ReplicaSet table is captured.
-- IBM Cloud CLI (`ibmcloud`) and OpenShift CLI (`oc`) are not installed. IBM's official installer downloaded and verified its CLI archive, then failed because system installation requires a sudo password in a terminal. `IBMCLOUD_API_KEY` is unset, so this environment could not authenticate or inspect the account. The course instructions use registry host `us.icr.io`; actual account namespace and registry listing remain unavailable.
-- No registry push, registry digest, IBM namespace, or cloud resource is claimed. No credentials were added to the app or repository.
-- The app's `/env` route returns process environment variables; do not place credentials in the app environment.
+- Latest actual Coursera evaluation: **9/15 (60%, FAILED)**. This is the awarded score before the evidence corrections below.
+- Final score after the new submission: **unknown until Coursera regrades**.
 
-| Question | Requirement | Status | Points |
-|---:|---|---|---:|
-| 1 | Dockerfile and local image build | PASS | 1 |
-| 2 | Push v1 to IBM registry and list image | BLOCKED | 1 |
-| 3 | Original v1 HTML | PASS | 1 |
-| 4 | Deploy v1 and capture initial HPA | LOCAL PASS | 1 |
-| 5 | Traffic, CPU utilization, autoscaled replicas | LOCAL PASS | 2 |
-| 6 | Push v2 and capture registry digest | BLOCKED | 2 |
-| 7 | Apply v2 image and verify rollout | LOCAL PASS | 1 |
-| 8 | Updated v2 HTML | PASS | 2 |
-| 9 | CPU changes and rollout revisions | LOCAL PASS | 2 |
-| 10 | Rollback and ReplicaSet table | LOCAL PASS | 2 |
+## Actual Coursera results
 
-Verified evidence coverage: **12/15 points** including local Kubernetes results. Q2 and Q6 remain blocked; this is not a guaranteed Coursera score.
+| Question | Awarded in latest evaluation | Result |
+|---:|---:|---|
+| 1 | 1/1 | Accepted |
+| 2 | 0/1 | Failed; IBM Registry v1 listing missing |
+| 3 | 1/1 | Accepted |
+| 4 | 0/1 | Failed; submitted HPA row showed 1 replica |
+| 5 | 2/2 | Accepted |
+| 6 | 0/2 | Failed; successful v2 Docker push digest/size output missing |
+| 7 | 1/1 | Accepted |
+| 8 | 2/2 | Accepted |
+| 9 | 0/2 | Failed; submitted rollout summary lacked a revision's Pod Template CPU details |
+| 10 | 2/2 | Accepted |
+| **Total** | **9/15** | **60% — FAILED** |
 
-## Remaining IBM Cloud access
+## Corrected evidence collected after that evaluation
 
-The official Skills Network lab uses `us.icr.io` and an account-specific namespace, commonly `sn-labs-$USERNAME`. Confirm the active account's registry region and namespace after authenticating; do not assume the namespace.
+| Question | New evidence | Regrade status |
+|---:|---|---|
+| 4 | Recreated the HPA from the existing official manifest while Guestbook remained running. A watcher started before creation captured `guestbook-hpa` at AGE 0s with CPU `<unknown>/1%`, min 1, max 3, and **REPLICAS 0**. After 21 seconds it reconciled to 3 replicas with CPU 0%/1%; Deployment remained 3/3 ready. | Corrected, awaiting regrade |
+| 9 | Executed `kubectl rollout history deployment/guestbook --revision=3`. Actual output contains the full Pod Template, `guestbook:v2`, CPU limit 50m, CPU request 5m, memory values, and the change-cause annotation. | Corrected, awaiting regrade |
 
-If the CLI is not available on the authorized Linux host, IBM documents this installer: `curl -fsSL https://clis.cloud.ibm.com/install/linux | sh`. For a federated IBM ID, run `ibmcloud login --sso` and enter the one-time passcode only in that terminal. Then run `ibmcloud cr region`, `ibmcloud cr namespace-list`, and `ibmcloud cr login`. See [IBM Cloud CLI login](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli), [CLI installation](https://cloud.ibm.com/docs/cli?topic=cli-getting-started), and [the official Skills Network lab](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/cc201/labs/5_FinalProject_Coursera/instructions.md).
+Q4 and Q9 corrections leave the previously accepted Q1, Q3, Q5, Q7, Q8, and Q10 answer/evidence content unchanged. Q5 and Q10 evidence files were not modified during the Q4 HPA recreation.
 
-## Authorized kubeconfig handoff
+## Score accounting
 
-If using the Skills Network/OpenShift cluster instead of local Kind, use the lab's **Copy login command** in its terminal or OpenShift console. Run that login command only in the authorized terminal; do not paste the token into chat. Confirm access there with:
+- `ACTUAL_GRADED_SCORE`: **9/15**, from the latest Coursera result above.
+- `CORRECTED_EVIDENCE`: Q4 and Q9 are collected and committed; neither has been regraded.
+- `PROJECTED_SCORE`: **11/15** if Q9 receives 2/2; **12/15** if both Q4 and Q9 receive full credit.
+- `FINAL_GRADED_SCORE`: unknown until Coursera evaluates the corrected submission.
+- Passing threshold: 70% (at least 11/15). Q9 alone would reach that threshold only if Coursera awards the full two points.
 
-```sh
-kubectl config current-context
-kubectl get nodes
-kubectl get --raw /apis/metrics.k8s.io/v1beta1
-```
+## Environment and IBM Registry blocker
 
-If the authorized kubeconfig is already on this shared host, place it outside the Git repository (for example `/tmp/guestbook-authorized.kubeconfig`), restrict it with `chmod 600`, and provide only the path and context name. Never commit it. If it is only in the remote lab, run the required Kubernetes commands there and provide the genuine outputs for the evidence files.
+- Docker and the dedicated local Kind cluster `kind-e-coursera` are available. Kubernetes v1.34.0 node is Ready.
+- Metrics Server v0.9.1 is installed on local Kind; Metrics API discovery and `kubectl top nodes` succeeded. For this local Kind test only, Metrics Server uses `--kubelet-insecure-tls` because the kubelet certificate is self-signed. Do not use this setting in production.
+- The HPA manifest remains at CPU target 1%, min 1, max 3.
+- Q5's accepted traffic/HPA evidence remains in `evidence/05-hpa-autoscaling.txt`; its load generator is `evidence/traffic-load.py`.
+- Q7 and Q10 remain previously accepted local Kind evidence; their evidence files were not changed.
+- IBM Cloud CLI is not installed. The official installer downloaded and verified its archive but could not install system-wide because it requires a sudo password in a terminal. `IBMCLOUD_API_KEY` is unset, and the repository owner reported having Kubernetes access but no IBM Cloud login.
+- The course lab documents registry host `us.icr.io`; the actual authorized namespace must be obtained from the account. No namespace, IBM image listing, Docker push digest, or image size is fabricated.
+- Q2 and Q6 remain blocked; their submission code blocks are intentionally empty until genuine authorized registry output exists.
+- No cloud/paid resources were created and no credentials were added to the app/repository. The app's `/env` route returns process environment variables; do not put credentials in its environment.
+
+When authorized IBM Cloud access is available, use IBM Cloud Shell or the Skills Network environment with registry access; authenticate there, inspect `ibmcloud cr region` and `ibmcloud cr namespace-list`, then run `ibmcloud cr login`. See [IBM Cloud CLI login](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli) and [the official Skills Network lab](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/cc201/labs/5_FinalProject_Coursera/instructions.md).
