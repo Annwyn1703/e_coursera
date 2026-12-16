@@ -75,9 +75,9 @@ This is the preserved upstream v1 page, with title `Lavanya's Guestbook - v1` an
 </html>
 ```
 
-## 4. Deploy v1 and capture initial HPA — ACTUAL GRADE 0/1; CORRECTED EVIDENCE AWAITING REGRADE
+## 4. Deploy v1 and capture initial HPA — ACTUAL GRADE 1/1
 
-The prior submission showed one replica and failed the rubric. This genuine watch row was captured at AGE 0s immediately after recreating the HPA with the official minReplicas 1, maxReplicas 3, and 1% CPU target. The HPA then reconciled normally and Guestbook remained available.
+Coursera awarded this answer 1/1. The genuine watch row was captured at AGE 0s immediately after recreating the HPA with minReplicas 1, maxReplicas 3, and a 1% CPU target. The HPA then reconciled normally and Guestbook remained available.
 
 ```text
 $ kubectl get hpa --context kind-e-coursera -w -o wide
@@ -173,9 +173,9 @@ The updated local source and previously verified local v2 image show title and h
 </html>
 ```
 
-## 9. CPU changes and rollout history — CORRECTED EVIDENCE (awaiting regrade)
+## 9. CPU changes and rollout history — ACTUAL GRADE 0/2; NEEDS RUBRIC DETAIL
 
-The actual revision detail below verifies the v2 Pod Template and CPU limit/request. The latest Coursera grade was 0/2; this corrected evidence has not yet been regraded.
+The latest Coursera evaluation awarded 0/2 even though this specific revision output was submitted and shows both CPU limit and request. The rubric's expanded feedback is needed to identify the remaining mismatch before changing the deployment again.
 
 ```text
 $ kubectl rollout history deployment/guestbook --revision=3
@@ -220,4 +220,4 @@ guestbook-747f5df546   0         0         0       2m41s
 guestbook-7f4dd6f49d   3         3         3       6m37s
 ```
 
-ACTUAL_GRADED_SCORE: **9/15** (latest Coursera evaluation before these corrections). Q4 and Q9 now have corrected evidence awaiting regrade. PROJECTED_SCORE: **11/15** if Q9 receives full credit; **12/15** if both Q4 and Q9 receive full credit. FINAL_GRADED_SCORE: unknown until Coursera regrades. Q2 and Q6 remain blocked pending authorized IBM Cloud Registry access.
+ACTUAL_GRADED_SCORE: **10/15 (67%, FAILED)**, from the latest Coursera evaluation. Q4 is now accepted for 1/1. Q9 received 0/2 despite the detailed revision output above; the specific failed criterion is not available in the feedback provided so far. PROJECTED_SCORE: **12/15** if Q9 receives full credit. FINAL_GRADED_SCORE: unknown until a future Coursera evaluation. Q2 and Q6 remain blocked pending authorized IBM Cloud Registry access.

@@ -2,8 +2,8 @@
 
 - Repository: https://github.com/Annwyn1703/e_coursera
 - Course folder: `Introduction to Containers w Docker Kubernetes and OpenShift/`
-- Latest actual Coursera evaluation: **9/15 (60%, FAILED)**. This is the awarded score before the evidence corrections below.
-- Final score after the new submission: **unknown until Coursera regrades**.
+- Latest actual Coursera evaluation: **10/15 (67%, FAILED)**. Q4 was awarded 1/1; Q9 remains 0/2.
+- Final score after any future submission: **unknown until Coursera grades it**.
 
 ## Actual Coursera results
 
@@ -12,31 +12,32 @@
 | 1 | 1/1 | Accepted |
 | 2 | 0/1 | Failed; IBM Registry v1 listing missing |
 | 3 | 1/1 | Accepted |
-| 4 | 0/1 | Failed; submitted HPA row showed 1 replica |
+| 4 | 1/1 | Accepted; initial HPA output showed 0 replicas |
 | 5 | 2/2 | Accepted |
 | 6 | 0/2 | Failed; successful v2 Docker push digest/size output missing |
 | 7 | 1/1 | Accepted |
 | 8 | 2/2 | Accepted |
-| 9 | 0/2 | Failed; submitted rollout summary lacked a revision's Pod Template CPU details |
+| 9 | 0/2 | Failed despite a submitted revision detail showing CPU limit and request; expanded criterion feedback was not included |
 | 10 | 2/2 | Accepted |
-| **Total** | **9/15** | **60% — FAILED** |
+| **Total** | **10/15** | **67% — FAILED** |
 
-## Corrected evidence collected after that evaluation
+## Evidence and latest grading outcomes
 
 | Question | New evidence | Regrade status |
 |---:|---|---|
-| 4 | Recreated the HPA from the existing official manifest while Guestbook remained running. A watcher started before creation captured `guestbook-hpa` at AGE 0s with CPU `<unknown>/1%`, min 1, max 3, and **REPLICAS 0**. After 21 seconds it reconciled to 3 replicas with CPU 0%/1%; Deployment remained 3/3 ready. | Corrected, awaiting regrade |
-| 9 | Executed `kubectl rollout history deployment/guestbook --revision=3`. Actual output contains the full Pod Template, `guestbook:v2`, CPU limit 50m, CPU request 5m, memory values, and the change-cause annotation. | Corrected, awaiting regrade |
+| 4 | Recreated the HPA from the existing manifest while Guestbook remained running. A watcher started before creation captured `guestbook-hpa` at AGE 0s with CPU `<unknown>/1%`, min 1, max 3, and **REPLICAS 0**. Coursera awarded this answer 1/1. | Accepted, 1/1 |
+| 9 | Executed `kubectl rollout history deployment/guestbook --revision=3`. Actual output contains the full Pod Template, `guestbook:v2`, CPU limit 50m, CPU request 5m, memory values, and change-cause annotation. The latest evaluation still awarded 0/2. | Not accepted; expanded rubric feedback needed |
 
-Q4 and Q9 corrections leave the previously accepted Q1, Q3, Q5, Q7, Q8, and Q10 answer/evidence content unchanged. Q5 and Q10 evidence files were not modified during the Q4 HPA recreation.
+Q4 and Q9 work left the previously accepted Q1, Q3, Q5, Q7, Q8, and Q10 answer/evidence content unchanged. Q5 and Q10 evidence files were not modified during the Q4 HPA recreation.
 
 ## Score accounting
 
-- `ACTUAL_GRADED_SCORE`: **9/15**, from the latest Coursera result above.
-- `CORRECTED_EVIDENCE`: Q4 and Q9 are collected and committed; neither has been regraded.
-- `PROJECTED_SCORE`: **11/15** if Q9 receives 2/2; **12/15** if both Q4 and Q9 receive full credit.
-- `FINAL_GRADED_SCORE`: unknown until Coursera evaluates the corrected submission.
-- Passing threshold: 70% (at least 11/15). Q9 alone would reach that threshold only if Coursera awards the full two points.
+- `ACTUAL_GRADED_SCORE`: **10/15 (67%, FAILED)**, from the latest Coursera evaluation.
+- `CORRECTED_EVIDENCE`: Q4 was accepted. The detailed Q9 revision answer was submitted but received 0/2.
+- `PROJECTED_SCORE`: **12/15** if Q9 receives 2/2 in a future evaluation.
+- `FINAL_GRADED_SCORE`: unknown until Coursera evaluates a future submission.
+- Passing threshold: 70% (at least 11/15). Q9 must receive at least one point to reach 11/15.
+- The supplied grading report does not show Q9's expanded criterion feedback. Do not guess a different CPU configuration without that detail.
 
 ## Environment and IBM Registry blocker
 

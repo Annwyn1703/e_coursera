@@ -1,4 +1,4 @@
-STATUS: CORRECTED EVIDENCE — actual specific-revision output captured from local Kind; awaiting Coursera regrade. Revision 3 exists and shows the v2 Pod Template with CPU limit 50m and request 5m.
+STATUS: SUBMITTED; LATEST ACTUAL GRADE 0/2. This genuine revision 3 output shows the v2 Pod Template with CPU limit 50m and request 5m. The expanded Q9 rubric feedback is needed before changing the CPU configuration again.
 
 $ kubectl rollout history deployment/guestbook --revision=3
 deployment.apps/guestbook with revision #3
