@@ -21,6 +21,21 @@
 | 10 | 2/2 | Accepted |
 | **Total** | **10/15** | **67% — FAILED** |
 
+## Strict rubric audit after local remediation
+
+| Question | Current audit status | Verified detail |
+|---:|---|---|
+| 1 | PREVIOUSLY_ACCEPTED | Complete multi-stage Dockerfile; existing build evidence retained |
+| 2 | BLOCKED | IBM CLI/account/authorized registry namespace unavailable; no v1 registry listing |
+| 3 | PREVIOUSLY_ACCEPTED | Original v1 HTML evidence retained |
+| 4 | PREVIOUSLY_ACCEPTED | Accepted initial HPA row has REPLICAS 0 |
+| 5 | PREVIOUSLY_ACCEPTED | Accepted load and automatic scale-up evidence retained |
+| 6 | BLOCKED | No authorized IBM registry session; no successful v2 push/digest/size |
+| 7 | PREVIOUSLY_ACCEPTED | Accepted Deployment apply/rollout evidence retained |
+| 8 | PREVIOUSLY_ACCEPTED | Accepted v2 HTML evidence retained |
+| 9 | VERIFIED LOCALLY | New revision 5 rollout succeeded; limit 5m, request 2m; Coursera regrade pending |
+| 10 | PREVIOUSLY_ACCEPTED | Accepted rollback and ReplicaSet evidence retained |
+
 ## Evidence and latest grading outcomes
 
 | Question | New evidence | Regrade status |
@@ -32,12 +47,15 @@ Q4 and Q9 work left the previously accepted Q1, Q3, Q5, Q7, Q8, and Q10 answer/e
 
 ## Score accounting
 
-- `ACTUAL_GRADED_SCORE`: **10/15 (67%, FAILED)**, from the latest Coursera evaluation.
-- `CORRECTED_EVIDENCE`: Q4 was accepted. New Q9 revision 5 uses the explicitly required CPU request 2m and limit 5m.
-- `PROJECTED_SCORE`: **11/15** if Q9 receives 1/2 or **12/15** if it receives 2/2.
-- `FINAL_GRADED_SCORE`: unknown until Coursera evaluates a future submission.
-- Passing threshold: 70% (at least 11/15). Q9 must receive at least one point to reach 11/15.
+- `ACTUAL_GRADED_SCORE`: **10/15 (66.67%, FAILED)**, from the latest Coursera evaluation before this remediation.
+- `PROJECTED_SCORE`: **11/15** if Q9 receives 1/2, or **12/15** if Q9 receives 2/2; Q2/Q6 remain unearned.
+- `PASS_THRESHOLD`: **11/15 (70%)**.
+- `PASSING_SCORE_FEASIBLE`: **YES, conditionally**; Q9 must earn at least one point while the seven previously accepted answers remain credited.
+- `ALL_REQUIREMENTS_VERIFIED`: **NO**; IBM Registry requirements Q2 and Q6 are blocked.
+- `FULL_SCORE_SUBMISSION_READY`: **NO**; no genuine IBM Registry v1 listing or v2 Docker push output exists.
+- `FINAL_COURSERA_SCORE`: **UNKNOWN** until the new evidence is regraded.
 - Q9's current CPU values were explicitly specified in the latest remediation instructions and verified against live revision 5.
+- Submission readiness: **PASSING SCORE FEASIBLE**, but **NOT READY TO SUBMIT** while Q2 and Q6 evidence is missing.
 
 ## Environment and IBM Registry blocker
 
