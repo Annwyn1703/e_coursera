@@ -15,7 +15,7 @@
 - Q7 applied `deployment.yml` and verified rollout on local Kind using local image `guestbook:v2`. This is not an IBM registry-backed rollout.
 - Q9 changed local CPU request 3m→5m and limit 30m→50m. Rollout history recorded the CPU cause.
 - Q10 rollback completed; final local deployment uses `guestbook:v2`, CPU request 3m and limit 30m. The post-rollback ReplicaSet table is captured.
-- IBM Cloud CLI (`ibmcloud`) and OpenShift CLI (`oc`) are not installed. `IBMCLOUD_API_KEY` is unset, so this environment could not authenticate or inspect the account. The course instructions use registry host `us.icr.io`; actual account namespace and registry listing remain unavailable.
+- IBM Cloud CLI (`ibmcloud`) and OpenShift CLI (`oc`) are not installed. IBM's official installer downloaded and verified its CLI archive, then failed because system installation requires a sudo password in a terminal. `IBMCLOUD_API_KEY` is unset, so this environment could not authenticate or inspect the account. The course instructions use registry host `us.icr.io`; actual account namespace and registry listing remain unavailable.
 - No registry push, registry digest, IBM namespace, or cloud resource is claimed. No credentials were added to the app or repository.
 - The app's `/env` route returns process environment variables; do not place credentials in the app environment.
 
