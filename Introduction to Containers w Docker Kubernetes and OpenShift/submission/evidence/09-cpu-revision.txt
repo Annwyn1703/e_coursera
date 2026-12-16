@@ -1,0 +1,21 @@
+deployment.apps/guestbook with revision #5
+Pod Template:
+  Labels:	app=guestbook
+	pod-template-hash=6b4fbffcf4
+  Annotations:	kubernetes.io/change-cause: Set Guestbook CPU request to 2m and limit to 5m for Q9
+  Containers:
+   guestbook:
+    Image:	guestbook:v2
+    Port:	3000/TCP (http)
+    Host Port:	0/TCP (http)
+    Limits:
+      cpu:	5m
+      memory:	100Mi
+    Requests:
+      cpu:	2m
+      memory:	40Mi
+    Environment:	<none>
+    Mounts:	<none>
+  Volumes:	<none>
+  Node-Selectors:	<none>
+  Tolerations:	<none>

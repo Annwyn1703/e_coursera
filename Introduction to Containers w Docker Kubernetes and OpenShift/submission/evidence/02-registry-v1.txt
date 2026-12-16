@@ -1,4 +1,4 @@
-STATUS: BLOCKED — IBM Cloud CLI/authentication and the account namespace are unavailable. No registry push, successful `ibmcloud cr images` listing, or IBM registry digest is claimed. The lab instructions use registry host us.icr.io; the namespace must come from the authorized lab account.
+STATUS: BLOCKED — `ibmcloud` is not installed, `IBMCLOUD_API_KEY` is unset, and no authenticated IBM Cloud account or authorized registry namespace is available. No registry push, successful `ibmcloud cr images` listing, or IBM registry digest is claimed. The namespace must come from the authorized lab account.
 
 $ ibmcloud cr images
 /bin/bash: line 1: ibmcloud: command not found

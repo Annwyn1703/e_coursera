@@ -28,8 +28,8 @@ spec:
               containerPort: 3000
           resources:
             limits:
-              cpu: 30m
+              cpu: 5m
               memory: 100Mi
             requests:
-              cpu: 3m
+              cpu: 2m
               memory: 40Mi

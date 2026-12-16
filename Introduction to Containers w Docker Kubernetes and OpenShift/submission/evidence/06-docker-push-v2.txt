@@ -1,5 +1,1 @@
-STATUS: BLOCKED — local guestbook:v2 build succeeded (see docker-build-v2.txt), but IBM Cloud CLI/authentication and authorized namespace are unavailable. No registry push or registry digest is claimed.
-
-$ ibmcloud cr images
-/bin/bash: line 1: ibmcloud: command not found
-EXIT_STATUS=127
+STATUS: BLOCKED — local guestbook:v2 exists, but `ibmcloud` is not installed, `IBMCLOUD_API_KEY` is unset, and no authenticated IBM Cloud account or authorized registry namespace is available. The required `docker push us.icr.io/<namespace>/guestbook:v2` was not run; no layer statuses, digest, or size are claimed.

@@ -27,7 +27,7 @@ CMD ["./guestbook"]
 
 ## 2. Push v1 to IBM Cloud Container Registry — ACTUAL GRADE 0/1; BLOCKED
 
-No IBM Cloud login or authorized registry namespace is available. No registry push, image listing, or registry digest is claimed.
+`ibmcloud` is not installed, `IBMCLOUD_API_KEY` is unset, and no authenticated IBM Cloud account or authorized registry namespace is available. No registry push or image listing is claimed.
 
 ```text
 ```
@@ -109,7 +109,7 @@ Normal  SuccessfulRescale  horizontal-pod-autoscaler  New size: 3; reason: cpu r
 
 ## 6. Push v2 to IBM Cloud Container Registry — ACTUAL GRADE 0/2; BLOCKED
 
-The local v2 build exists, but no IBM Cloud login or authorized namespace is available. No Docker push, layer output, or registry digest is claimed.
+The local v2 build exists, but `ibmcloud` is not installed and no authenticated IBM Cloud account or authorized registry namespace is available. No Docker push, layer output, or registry digest is claimed.
 
 ```text
 ```
@@ -173,27 +173,27 @@ The updated local source and previously verified local v2 image show title and h
 </html>
 ```
 
-## 9. CPU changes and rollout history — ACTUAL GRADE 0/2; NEEDS RUBRIC DETAIL
+## 9. CPU changes and rollout history — CORRECTED EVIDENCE; AWAITING REGRADE
 
-The latest Coursera evaluation awarded 0/2 even though this specific revision output was submitted and shows both CPU limit and request. The rubric's expanded feedback is needed to identify the remaining mismatch before changing the deployment again.
+The latest 10/15 evaluation used the prior revision with request 5m and limit 50m and awarded 0/2. A new Deployment revision was created with the rubric's required request 2m and limit 5m. Rollout succeeded; the actual revision 5 output is below and has not yet been regraded.
 
 ```text
-$ kubectl rollout history deployment/guestbook --revision=3
-deployment.apps/guestbook with revision #3
+$ kubectl --context kind-e-coursera rollout history deployment/guestbook --revision=5
+deployment.apps/guestbook with revision #5
 Pod Template:
   Labels:	app=guestbook
-	pod-template-hash=747f5df546
-  Annotations:	kubernetes.io/change-cause: Set guestbook CPU request to 5m and limit to 50m for Q9 CPU rollout
+	pod-template-hash=6b4fbffcf4
+  Annotations:	kubernetes.io/change-cause: Set Guestbook CPU request to 2m and limit to 5m for Q9
   Containers:
    guestbook:
     Image:	guestbook:v2
     Port:	3000/TCP (http)
     Host Port:	0/TCP (http)
     Limits:
-      cpu:	50m
+      cpu:	5m
       memory:	100Mi
     Requests:
-      cpu:	5m
+      cpu:	2m
       memory:	40Mi
     Environment:	<none>
     Mounts:	<none>
@@ -220,4 +220,4 @@ guestbook-747f5df546   0         0         0       2m41s
 guestbook-7f4dd6f49d   3         3         3       6m37s
 ```
 
-ACTUAL_GRADED_SCORE: **10/15 (67%, FAILED)**, from the latest Coursera evaluation. Q4 is now accepted for 1/1. Q9 received 0/2 despite the detailed revision output above; the specific failed criterion is not available in the feedback provided so far. PROJECTED_SCORE: **12/15** if Q9 receives full credit. FINAL_GRADED_SCORE: unknown until a future Coursera evaluation. Q2 and Q6 remain blocked pending authorized IBM Cloud Registry access.
+ACTUAL_GRADED_SCORE: **10/15 (67%, FAILED)**, from the latest Coursera evaluation before this CPU correction. Q4 is accepted for 1/1. New Q9 revision 5 uses request 2m and limit 5m; it awaits grading. PROJECTED_SCORE: **11/15** if Q9 earns 1 point or **12/15** if it earns 2 points. FINAL_GRADED_SCORE: unknown until Coursera evaluates the new evidence. Q2 and Q6 remain blocked pending an authenticated IBM Cloud account and authorized registry namespace.
