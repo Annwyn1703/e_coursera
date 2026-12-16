@@ -2,4 +2,4 @@ STATUS: BLOCKED — IBM Cloud CLI/authentication and the account namespace are u
 
 $ ibmcloud cr images
 /bin/bash: line 1: ibmcloud: command not found
-EXIT_STATUS=127\n
+EXIT_STATUS=127

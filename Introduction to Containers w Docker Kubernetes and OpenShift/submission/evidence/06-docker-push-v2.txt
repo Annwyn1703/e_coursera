@@ -2,4 +2,4 @@ STATUS: BLOCKED — local guestbook:v2 build succeeded (see docker-build-v2.txt)
 
 $ ibmcloud cr images
 /bin/bash: line 1: ibmcloud: command not found
-EXIT_STATUS=127\n
+EXIT_STATUS=127
