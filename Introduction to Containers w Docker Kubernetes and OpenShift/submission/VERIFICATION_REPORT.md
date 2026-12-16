@@ -4,62 +4,50 @@
 - Course folder: `Introduction to Containers w Docker Kubernetes and OpenShift/`
 - Verification date: 2026-12-16
 - Official v1 source: https://github.com/ibm-developer-skills-network/guestbook/tree/ver1/v1/guestbook
-- Application runtime: Go; port 3000.
-- Existing Docker builds for `guestbook:v1` and `guestbook:v2` succeeded and are recorded in `evidence/docker-build-v1.txt` and `docker-build-v2.txt`. The local images remain present. These are local Docker images, not IBM registry images or digests.
-- Existing local runtime logs verify HTTP 200 and v1/v2 page content in `evidence/docker-run-v1.txt` and `docker-run-v2.txt`.
-- HPA manifest follows the lab settings: CPU request 3m, CPU limit 30m, target 1%, minimum 1 replica, maximum 3. YAML syntax was previously checked with PyYAML.
-- Current Kubernetes context is `kind-kind`, configured at `https://127.0.0.1:33607`. The API refuses connections. Docker showed no Kind containers and `kind get clusters` returned `No kind clusters found.` The kubeconfig is stale because its cluster no longer exists.
-- A replacement local cluster was not created: the required public `kindest/node:v1.34.0` image pull stalled without layer progress and was stopped. No cloud or paid resources were created.
-- `kubectl top pods` could not connect to the API. Metrics API availability cannot be verified until an authorized cluster is available.
-- IBM Cloud CLI (`ibmcloud`) and OpenShift CLI (`oc`) are not installed. Authentication could not be checked because the IBM CLI is absent. The official lab uses registry host `us.icr.io`; the authorized namespace must be obtained from the logged-in Skills Network/IBM Cloud account.
-- No cloud credentials, API keys, namespaces, registry digests, replica counts, rollout revisions, or rollback results were invented or added.
-- The app's `/env` diagnostic route returns process environment variables. No IBM credentials were placed in the app or its environment.
+- Runtime: Go application on port 3000.
+- Existing Docker build and runtime evidence for local `guestbook:v1` and `guestbook:v2` is retained under `submission/evidence/`. These are local images, not IBM registry images or digests.
+- HPA manifest uses the course settings: CPU request 3m, limit 30m, target 1%, minimum 1 and maximum 3 replicas.
+- The stale `kind-kind` kubeconfig pointed to a refused API endpoint and Docker had no Kind cluster. A separate local Kind cluster, `kind-e-coursera`, was created without touching unrelated containers or cloud resources.
+- Local node `e-coursera-control-plane` became Ready on Kubernetes v1.34.0. Metrics Server v0.9.1 was installed from its official release manifest; Metrics API discovery succeeded and `kubectl top nodes` returned CPU/memory metrics.
+- For this local Kind test only, Metrics Server uses `--kubelet-insecure-tls` because Kind's kubelet certificates are self-signed. Metrics Server documents this option for testing; do not carry it into a production cluster.
+- Q4 initial HPA output: CPU 0%/1%, one replica.
+- Q5 controlled load: 10 workers for 45 seconds, 4,183 HTTP 200 responses, zero failures. HPA reported 333% CPU/1% target and automatically set three replicas; deployment showed 3/3 ready. The traffic generator source is `evidence/traffic-load.py`.
+- Q7 applied `deployment.yml` and verified rollout on local Kind using local image `guestbook:v2`. This is not an IBM registry-backed rollout.
+- Q9 changed local CPU request 3m→5m and limit 30m→50m. Rollout history recorded the CPU cause.
+- Q10 rollback completed; final local deployment uses `guestbook:v2`, CPU request 3m and limit 30m. The post-rollback ReplicaSet table is captured.
+- IBM Cloud CLI (`ibmcloud`) and OpenShift CLI (`oc`) are not installed. `IBMCLOUD_API_KEY` is unset, so this environment could not authenticate or inspect the account. The course instructions use registry host `us.icr.io`; actual account namespace and registry listing remain unavailable.
+- No registry push, registry digest, IBM namespace, or cloud resource is claimed. No credentials were added to the app or repository.
+- The app's `/env` route returns process environment variables; do not place credentials in the app environment.
 
 | Question | Requirement | Status | Points |
 |---:|---|---|---:|
 | 1 | Dockerfile and local image build | PASS | 1 |
 | 2 | Push v1 to IBM registry and list image | BLOCKED | 1 |
 | 3 | Original v1 HTML | PASS | 1 |
-| 4 | Deploy v1 and capture initial HPA | BLOCKED | 1 |
-| 5 | Traffic, CPU utilization, autoscaled replicas | BLOCKED | 2 |
+| 4 | Deploy v1 and capture initial HPA | LOCAL PASS | 1 |
+| 5 | Traffic, CPU utilization, autoscaled replicas | LOCAL PASS | 2 |
 | 6 | Push v2 and capture registry digest | BLOCKED | 2 |
-| 7 | Apply v2 registry image and verify rollout | BLOCKED | 1 |
+| 7 | Apply v2 image and verify rollout | LOCAL PASS | 1 |
 | 8 | Updated v2 HTML | PASS | 2 |
-| 9 | CPU-related changes and rollout revisions | BLOCKED | 2 |
-| 10 | Rollback completion and ReplicaSet table | BLOCKED | 2 |
+| 9 | CPU changes and rollout revisions | LOCAL PASS | 2 |
+| 10 | Rollback and ReplicaSet table | LOCAL PASS | 2 |
 
-Verified rubric support: **4/15 points (26.7%)**. Only Q1, Q3, and Q8 have supporting evidence; this is not a predicted Coursera score.
+Verified evidence coverage: **12/15 points** including local Kubernetes results. Q2 and Q6 remain blocked; this is not a guaranteed Coursera score.
 
-## Current blocker checks
+## Remaining IBM Cloud access
 
-- `docker ps -a`: Docker daemon responds; no Kind cluster container is present.
-- `kind get clusters`: `No kind clusters found.`
-- `kubectl get nodes`, `kubectl get hpa -o wide`, `kubectl rollout history deployment/guestbook`, and `kubectl get rs`: API endpoint connection refused.
-- `kubectl top pods`: API endpoint connection refused; Metrics API state unknown.
-- `ibmcloud cr images`: `ibmcloud: command not found`; no IBM account/session was queried.
-- `kubectl apply -f deployment.yml`: attempted from `guestbook/`; client could not download the API schema because the Kubernetes API endpoint refused the connection. No deployment was applied.
+The official Skills Network lab uses `us.icr.io` and an account-specific namespace, commonly `sn-labs-$USERNAME`. Confirm the active account's registry region and namespace after authenticating; do not assume the namespace.
 
-## Remaining actions requiring an authorized lab session
+If the CLI is not available on the authorized Linux host, IBM documents this installer: `curl -fsSL https://clis.cloud.ibm.com/install/linux | sh`. For a federated IBM ID, run `ibmcloud login --sso` and enter the one-time passcode only in that terminal. Then run `ibmcloud cr region`, `ibmcloud cr namespace-list`, and `ibmcloud cr login`. See [IBM Cloud CLI login](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli), [CLI installation](https://cloud.ibm.com/docs/cli?topic=cli-getting-started), and [the official Skills Network lab](https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/cc201/labs/5_FinalProject_Coursera/instructions.md).
 
-This computer has no IBM Cloud CLI. On Linux, install it from IBM's official installer if you choose to use this machine; in the Skills Network lab, use the provided CLI and login flow. For an IBM federated ID, run:
+## Authorized kubeconfig handoff
+
+If using the Skills Network/OpenShift cluster instead of local Kind, use the lab's **Copy login command** in its terminal or OpenShift console. Run that login command only in the authorized terminal; do not paste the token into chat. Confirm access there with:
 
 ```sh
-curl -fsSL https://clis.cloud.ibm.com/install/linux | sh
-ibmcloud login --sso
-ibmcloud cr region
-ibmcloud cr namespace-list
-ibmcloud cr login
+kubectl config current-context
+kubectl get nodes
+kubectl get --raw /apis/metrics.k8s.io/v1beta1
 ```
 
-Enter the one-time passcode shown by `ibmcloud login --sso`. Use the exact namespace listed by `ibmcloud cr namespace-list`; the course lab commonly names it `sn-labs-$USERNAME`. The official lab build path uses `us.icr.io`; verify the allowed region/host for the active account before pushing.
-
-From `guestbook/`, after setting `MY_NAMESPACE` to the namespace returned above:
-
-```sh
-export MY_NAMESPACE='<namespace-from-ibmcloud-cr-namespace-list>'
-docker build -t us.icr.io/$MY_NAMESPACE/guestbook:v1 .
-docker push us.icr.io/$MY_NAMESPACE/guestbook:v1
-ibmcloud cr images
-```
-
-Repeat with tag `v2` after the v2 HTML source is present. Then use an active course Kubernetes/OpenShift context to apply the deployment and HPA, generate traffic, capture rollout history, and perform rollback. Do not submit local image IDs as registry digests. See [IBM Cloud CLI login](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_cli) and [IBM Container Registry setup](https://cloud.ibm.com/docs/Registry?topic=Registry-getting-started).\n
+If the authorized kubeconfig is already on this shared host, place it outside the Git repository (for example `/tmp/guestbook-authorized.kubeconfig`), restrict it with `chmod 600`, and provide only the path and context name. Never commit it. If it is only in the remote lab, run the required Kubernetes commands there and provide the genuine outputs for the evidence files.

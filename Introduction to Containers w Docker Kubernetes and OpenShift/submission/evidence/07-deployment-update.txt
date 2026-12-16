@@ -1,5 +1,11 @@
-STATUS: BLOCKED — the requested apply was attempted. The local API endpoint refused the request, so no deployment or rollout success is claimed. deployment.yml remains guestbook:v2 because no authorized registry image name is available.
+STATUS: LOCAL PASS — the requested apply and rollout succeeded on Kind. The image is the local guestbook:v2 build, not an IBM registry image; the IBM registry push remains blocked.
 
 $ kubectl apply -f deployment.yml
-error: error validating "deployment.yml": error validating data: failed to download openapi: Get "https://127.0.0.1:33607/openapi/v2?timeout=32s": dial tcp 127.0.0.1:33607: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
-EXIT_STATUS=1\n
+deployment.apps/guestbook configured
+
+$ kubectl rollout status deployment/guestbook --context kind-e-coursera --timeout=120s
+deployment "guestbook" successfully rolled out
+
+$ kubectl get deployment guestbook --context kind-e-coursera -o wide
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES         SELECTOR
+guestbook   3/3     3            3           9m40s   guestbook    guestbook:v2   app=guestbook

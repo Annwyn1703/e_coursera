@@ -1,5 +1,17 @@
-STATUS: BLOCKED — no live deployment exists because the Kubernetes API is unavailable. No rollout revisions or CPU change causes are claimed.
+STATUS: LOCAL PASS — CPU resources changed from request 3m/limit 30m to request 5m/limit 50m. The rollout succeeded and history records the CPU change cause. This history is from local Kind.
 
-$ kubectl rollout history deployment/guestbook
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1\n
+$ kubectl annotate deployment/guestbook kubernetes.io/change-cause='Set guestbook CPU request to 5m and limit to 50m for the CPU rollout exercise' --overwrite --context kind-e-coursera
+deployment.apps/guestbook annotated
+
+$ kubectl apply -f deployment.yml
+deployment.apps/guestbook configured
+
+$ kubectl rollout status deployment/guestbook --context kind-e-coursera --timeout=120s
+deployment "guestbook" successfully rolled out
+
+$ kubectl rollout history deployment/guestbook --context kind-e-coursera
+deployment.apps/guestbook
+REVISION  CHANGE-CAUSE
+1         <none>
+2         Update Guestbook to local image guestbook:v2 for Q7; IBM registry image unavailable
+3         Set guestbook CPU request to 5m and limit to 50m for the CPU rollout exercise

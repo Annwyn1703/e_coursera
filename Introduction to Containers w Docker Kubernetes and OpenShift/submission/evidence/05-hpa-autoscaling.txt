@@ -1,5 +1,17 @@
-STATUS: BLOCKED — no authorized cluster/deployment was available. No load was generated and no replica increase or CPU utilization is claimed. Metrics API could not be queried.
+STATUS: LOCAL PASS — controlled load was sent to the local Kind Guestbook service. The HPA reported CPU above target and automatically raised desired replicas to 3; deployment became 3/3 ready.
 
-$ kubectl top pods
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1\n
+$ python3 /tmp/guestbook-load.py
+duration=45s workers=10 HTTP_200=4183 failures=0
+
+$ kubectl get hpa guestbook-hpa --context kind-e-coursera -o wide
+NAME            REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+guestbook-hpa   Deployment/guestbook   cpu: 333%/1%   1         3         3          2m52s
+
+$ kubectl get deployment guestbook --context kind-e-coursera -o wide
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES         SELECTOR
+guestbook   3/3     3            3           5m32s   guestbook    guestbook:v1   app=guestbook
+
+$ kubectl describe hpa guestbook-hpa --context kind-e-coursera
+ScalingActive   True    ValidMetricFound   the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+ScalingLimited  True    TooManyReplicas    the desired replica count is more than the maximum replica count
+Normal  SuccessfulRescale  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target

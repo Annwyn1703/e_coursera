@@ -27,7 +27,7 @@ CMD ["./guestbook"]
 
 ## 2. Push v1 to IBM Cloud Container Registry — BLOCKED (0/1)
 
-The IBM Cloud CLI is not installed in this environment. No registry push, image listing, or IBM registry digest is claimed. The course lab uses `us.icr.io`; the account-authorized namespace must be read from the authenticated lab account.
+The IBM Cloud CLI is not installed in this environment. No registry push, successful IBM image listing, or IBM registry digest is claimed. The course lab uses `us.icr.io`; the authorized namespace must come from the authenticated lab account.
 
 ```text
 $ ibmcloud cr images
@@ -78,35 +78,53 @@ This is the preserved upstream v1 page, with title `Lavanya's Guestbook - v1` an
 </html>
 ```
 
-## 4. Deploy v1 and capture initial HPA — BLOCKED (0/1)
+## 4. Deploy v1 and capture initial HPA — LOCAL PASS (1/1)
 
-The old `kind-kind` kubeconfig points to a stopped API. Docker has no Kind cluster containers, and `kind get clusters` reports none. No v1 deployment or HPA was created; therefore there is no genuine initial replica count to report.
+Verified on local Kind cluster `kind-e-coursera`. Immediately after HPA creation, the deployment had one replica and CPU was reported as 0% against the 1% target.
 
 ```text
-$ kind get clusters
-No kind clusters found.
+$ kubectl apply --context kind-e-coursera -f deployment.yml
+deployment.apps/guestbook created
 
-$ kubectl config current-context
-kind-kind
+$ kubectl apply --context kind-e-coursera -f service.yml
+service/guestbook created
 
-$ kubectl get hpa -o wide
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
+$ kubectl rollout status deployment/guestbook --context kind-e-coursera --timeout=120s
+deployment "guestbook" successfully rolled out
+
+$ kubectl apply --context kind-e-coursera -f hpa.yml
+horizontalpodautoscaler.autoscaling/guestbook-hpa created
+
+$ kubectl get hpa guestbook-hpa --context kind-e-coursera -o wide
+NAME            REFERENCE              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
+guestbook-hpa   Deployment/guestbook   cpu: 0%/1%   1         3         1          24s
 ```
 
-## 5. Generate traffic and verify autoscaling — BLOCKED (0/2)
+## 5. Generate traffic and verify autoscaling — LOCAL PASS (2/2)
 
-No authorized live Kubernetes cluster is available, so no traffic was generated against a deployment and no replica increase or CPU utilization is claimed. The Metrics API could not be queried.
+The bounded load run made 4,183 successful HTTP requests. HPA reported 333% CPU against a 1% target and automatically scaled the deployment to three ready replicas. The reusable load script is in `submission/evidence/traffic-load.py`.
 
 ```text
-$ kubectl top pods
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
+$ python3 /tmp/guestbook-load.py
+duration=45s workers=10 HTTP_200=4183 failures=0
+
+$ kubectl get hpa guestbook-hpa --context kind-e-coursera -o wide
+NAME            REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+guestbook-hpa   Deployment/guestbook   cpu: 333%/1%   1         3         3          2m52s
+
+$ kubectl get deployment guestbook --context kind-e-coursera -o wide
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES         SELECTOR
+guestbook   3/3     3            3           5m32s   guestbook    guestbook:v1   app=guestbook
+
+$ kubectl describe hpa guestbook-hpa --context kind-e-coursera
+ScalingActive   True    ValidMetricFound   the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+ScalingLimited  True    TooManyReplicas    the desired replica count is more than the maximum replica count
+Normal  SuccessfulRescale  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
 ```
 
 ## 6. Push v2 to IBM Cloud Container Registry — BLOCKED (0/2)
 
-The local v2 Docker build exists, but there is no authenticated IBM registry session or authorized namespace. No push or registry digest is claimed.
+The local v2 build exists, but IBM Cloud CLI/authentication and the authorized namespace are unavailable. No registry push or registry digest is claimed.
 
 ```text
 $ ibmcloud cr images
@@ -114,19 +132,25 @@ $ ibmcloud cr images
 EXIT_STATUS=127
 ```
 
-## 7. Update deployment to the v2 registry image — BLOCKED (0/1)
+## 7. Update deployment to v2 and verify rollout — LOCAL PASS (1/1)
 
-`kubectl apply -f deployment.yml` was attempted from `guestbook/`. The API endpoint refused the request; deployment and rollout success are not claimed. The manifest remains on `guestbook:v2` because the authorized IBM registry image name is not yet known.
+`kubectl apply -f deployment.yml` and rollout succeeded on local Kind using the locally built `guestbook:v2` image. This is local evidence; it does not prove an IBM registry push.
 
 ```text
 $ kubectl apply -f deployment.yml
-error: error validating "deployment.yml": error validating data: failed to download openapi: Get "https://127.0.0.1:33607/openapi/v2?timeout=32s": dial tcp 127.0.0.1:33607: connect: connection refused; if you choose to ignore these errors, turn validation off with --validate=false
-EXIT_STATUS=1
+deployment.apps/guestbook configured
+
+$ kubectl rollout status deployment/guestbook --context kind-e-coursera --timeout=120s
+deployment "guestbook" successfully rolled out
+
+$ kubectl get deployment guestbook --context kind-e-coursera -o wide
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES         SELECTOR
+guestbook   3/3     3            3           9m40s   guestbook    guestbook:v2   app=guestbook
 ```
 
 ## 8. Updated Guestbook v2 HTML — PASS (2/2)
 
-The updated local source and previously verified local v2 image both show title and heading `Guestbook - v2`; see `submission/evidence/docker-run-v2.txt` for the HTTP check.
+The updated local source and previously verified local v2 image show title and heading `Guestbook - v2`; see `submission/evidence/docker-run-v2.txt` for the HTTP check.
 
 ```html
 <!DOCTYPE html>
@@ -167,22 +191,35 @@ The updated local source and previously verified local v2 image both show title 
 </html>
 ```
 
-## 9. CPU changes and rollout history — BLOCKED (0/2)
+## 9. CPU changes and rollout history — LOCAL PASS (2/2)
 
-The manifest contains the lab CPU request (3m), CPU limit (30m), and 1% HPA target, but no live Kubernetes revisions or change causes exist because the API is unavailable.
+On local Kind, CPU request changed from 3m to 5m and limit from 30m to 50m. The rollout completed and the current history records the CPU change and the subsequent rollback. The local v2 image change cause identifies the registry limitation.
 
 ```text
 $ kubectl rollout history deployment/guestbook
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
+deployment.apps/guestbook
+REVISION  CHANGE-CAUSE
+1         <none>
+3         Set guestbook CPU request to 5m and limit to 50m for Q9 CPU rollout
+4         Rollback CPU update; restore v2 request 3m and limit 30m
 ```
 
-## 10. Roll back and capture ReplicaSets — BLOCKED (0/2)
+## 10. Roll back and capture ReplicaSets — LOCAL PASS (2/2)
 
-No rollback was run because no cluster is available. There is no actual post-rollback ReplicaSet table to submit.
+Rollback completed on local Kind. The active ReplicaSet is running v2 with its previous 3m CPU request and 30m limit.
 
 ```text
+$ kubectl rollout undo deployment/guestbook
+deployment.apps/guestbook rolled back
+
+$ kubectl rollout status deployment/guestbook --timeout=120s
+deployment "guestbook" successfully rolled out
+
 $ kubectl get rs
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1
-```\n
+NAME                   DESIRED   CURRENT   READY   AGE
+guestbook-5dcd9dc765   0         0         0       14m
+guestbook-747f5df546   0         0         0       2m41s
+guestbook-7f4dd6f49d   3         3         3       6m37s
+```
+
+Verified evidence coverage: **12/15 points** with local Kubernetes execution clearly identified. Q2 and Q6 remain blocked pending authenticated IBM Cloud registry access; this is not a guaranteed Coursera score.

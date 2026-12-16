@@ -1,5 +1,13 @@
-STATUS: BLOCKED — no rollback was run because the cluster is unavailable. No post-rollback ReplicaSet table is claimed.
+STATUS: LOCAL PASS — rollback to the prior v2 ReplicaSet completed on Kind. The active ReplicaSet serves guestbook:v2 with CPU request 3m and limit 30m.
+
+$ kubectl rollout undo deployment/guestbook
+deployment.apps/guestbook rolled back
+
+$ kubectl rollout status deployment/guestbook --timeout=120s
+deployment "guestbook" successfully rolled out
 
 $ kubectl get rs
-The connection to the server 127.0.0.1:33607 was refused - did you specify the right host or port?
-EXIT_STATUS=1\n
+NAME                   DESIRED   CURRENT   READY   AGE
+guestbook-5dcd9dc765   0         0         0       14m
+guestbook-747f5df546   0         0         0       2m41s
+guestbook-7f4dd6f49d   3         3         3       6m37s
